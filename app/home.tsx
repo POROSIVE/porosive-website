@@ -44,7 +44,7 @@ export default function HomePage() {
                 priority
               />
               <Link
-                className="px-1 py-3 w-full h-full text-3xl font-semibold flex items-center justify-center leading-10 text-(--subFG) hoverable z-20"
+                className="px-1 py-3 w-full h-full text-3xl font-semibold flex items-center justify-center leading-10 text-(--foreground-2) hoverable z-20"
                 href="/about"
               >
                 About
@@ -60,7 +60,7 @@ export default function HomePage() {
                 priority
               />
               <Link
-                className="px-1 py-3 w-full h-full text-3xl font-semibold flex items-center justify-center leading-10 text-(--subFG) hoverable z-20"
+                className="px-1 py-3 w-full h-full text-3xl font-semibold flex items-center justify-center leading-10 text-(--foreground-2) hoverable z-20"
                 href="/projects"
               >
                 Projects
@@ -76,7 +76,7 @@ export default function HomePage() {
                 priority
               />
               <Link
-                className="px-1 py-3 w-full h-full text-3xl font-semibold flex items-center justify-center leading-10 text-(--subFG) hoverable z-20"
+                className="px-1 py-3 w-full h-full text-3xl font-semibold flex items-center justify-center leading-10 text-(--foreground-2) hoverable z-20"
                 href="/portal"
               >
                 portal

@@ -87,7 +87,7 @@ export default function LoginForm() {
               Sign up
             </Link>
             <button
-              className="px-6 py-2 text-center text-(--subFG) font-bold border border-solid border-(--borders) rounded-lg transition-colors hover:text-(--foreground) hover:bg-(--subBG)"
+              className="px-6 py-2 text-center text-(--foreground-2) font-bold border border-solid border-(--borders) rounded-lg transition-colors hover:text-(--foreground) hover:bg-(--background-2)"
               type="submit">
               Continue
             </button>

@@ -13,7 +13,7 @@ export default function ProjectPage({ totalCommits, repoCount }: Props) {
           <h2 className="text-7xl font-semibold leading-15 tracking-tight text-(--foreground)">
             {totalCommits}+
           </h2>
-          <p className="px-8 w-fit h-12 text-xl font-bold text-(--subFG)">
+          <p className="px-8 w-fit h-12 text-xl font-bold text-(--foreground-2)">
             Github Commit
           </p>
         </div>
@@ -22,7 +22,7 @@ export default function ProjectPage({ totalCommits, repoCount }: Props) {
           <h2 className="text-7xl font-semibold leading-15 tracking-tight text-(--foreground)">
             2
           </h2>
-          <p className="px-8 w-fit h-12 text-xl font-bold text-(--subFG)">
+          <p className="px-8 w-fit h-12 text-xl font-bold text-(--foreground-2)">
             Active OSS Service
           </p>
         </div>
@@ -31,7 +31,7 @@ export default function ProjectPage({ totalCommits, repoCount }: Props) {
           <h2 className="text-7xl font-semibold leading-15 tracking-tight text-(--foreground)">
             {repoCount}
           </h2>
-          <p className="px-8 w-fit h-12 text-xl font-bold text-(--subFG)">
+          <p className="px-8 w-fit h-12 text-xl font-bold text-(--foreground-2)">
             Open Source Projects
           </p>
         </div>
@@ -40,7 +40,7 @@ export default function ProjectPage({ totalCommits, repoCount }: Props) {
           <h2 className="text-7xl font-semibold leading-15 tracking-tight text-(--foreground)">
             100%
           </h2>
-          <p className="px-8 w-fit h-12 text-xl font-bold text-(--subFG)">
+          <p className="px-8 w-fit h-12 text-xl font-bold text-(--foreground-2)">
             Code Transparency
           </p>
         </div>
@@ -60,10 +60,10 @@ export default function ProjectPage({ totalCommits, repoCount }: Props) {
               priority
             />
             <h2 className="mt-auto text-3xl font-semibold tracking-tight text-(--foreground)">
-              CGCC
+              Tesserarius
             </h2>
-            <p className="text-xs font-bold text-(--subFG)">
-              CrossGate Community Collection
+            <p className="text-xs font-bold text-(--foreground-2)">
+              Frontier of the POROSIVE game distribution
             </p>
           </a>
           <a 
@@ -81,7 +81,7 @@ export default function ProjectPage({ totalCommits, repoCount }: Props) {
             <h2 className="mt-auto text-3xl font-semibold tracking-tight text-(--foreground)">
               Nameless Assembly
             </h2>
-            <p className="text-xs font-bold text-(--subFG)">
+            <p className="text-xs font-bold text-(--foreground-2)">
               Work-in-progress Game
             </p>
           </a>
@@ -98,10 +98,10 @@ export default function ProjectPage({ totalCommits, repoCount }: Props) {
               priority
             />
             <h2 className="mt-auto text-3xl font-semibold tracking-tight text-(--foreground)">
-              Cross Portal
+              O.R.D.E.R.ED
             </h2>
-            <p className="text-xs font-bold text-(--subFG)">
-              Easily manage your account across our games 
+            <p className="text-xs font-bold text-(--foreground-2)">
+              A game about order
             </p>
           </a>
         </div>

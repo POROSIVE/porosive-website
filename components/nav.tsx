@@ -25,7 +25,7 @@ export default function Header({ user }: { user: User | null }) {
             </Link>
             <nav className="relative mx-auto h-full flex items-center justify-center">
                 <div className="group relative py-5">
-                    <button className="px-7 h-12 inline-block items-center justify-center text-(--foreground) border-solid rounded-xl hover:bg-(--subBG)">
+                    <button className="px-7 h-12 inline-block items-center justify-center text-(--foreground) border-solid rounded-xl hover:bg-(--background-2)">
                         Info
                     </button>
                     <div className="fixed top-20 left-1/2 -translate-x-1/2 p-5 w-[70vw] hidden flex-row gap-2 rounded-md bg-(--background) shadow-(--shad) group-hover:flex z-54 overflow-hidden">
@@ -48,17 +48,17 @@ export default function Header({ user }: { user: User | null }) {
                         </div>
                         <div className="relative px-12 flex flex-col">
                             <h2 className="py-2 block text-xl text-(--foreground) z-100">
-                                Forums <span className="text-(--FG3)">(soon)</span>
+                                Forums <span className="text-(--foreground-3)">(soon)</span>
                             </h2>
                             <Link
                                 href="#"
-                                className="py-2 block text-xs text-(--subFG) hover:text-(--foreground)"
+                                className="py-2 block text-xs text-(--foreground-2) hover:text-(--foreground)"
                             >
                                 Announcement
                             </Link>
                             <Link
                                 href="#"
-                                className="py-2 block text-xs text-(--subFG) hover:text-(--foreground)"
+                                className="py-2 block text-xs text-(--foreground-2) hover:text-(--foreground)"
                             >
                                 Latest Updates
                             </Link>
@@ -69,13 +69,13 @@ export default function Header({ user }: { user: User | null }) {
                             </h2>
                             <Link
                                 href="/about"
-                                className="py-2 block text-xs text-(--subFG) hover:text-(--foreground)"
+                                className="py-2 block text-xs text-(--foreground-2) hover:text-(--foreground)"
                             >
                                 About
                             </Link>
                             <Link
                                 href="#"
-                                className="py-2 block text-xs text-(--subFG) hover:text-(--foreground)"
+                                className="py-2 block text-xs text-(--foreground-2) hover:text-(--foreground)"
                             >
                                 Timeline
                             </Link>
@@ -86,13 +86,13 @@ export default function Header({ user }: { user: User | null }) {
                             </h2>
                             <a
                                 href="#"
-                                className="py-2 block text-xs text-(--subFG) hover:text-(--foreground)"
+                                className="py-2 block text-xs text-(--foreground-2) hover:text-(--foreground)"
                             >
                                 Youtube
                             </a>
                             <a
                                 href="#"
-                                className="py-2 block text-xs text-(--subFG) hover:text-(--foreground)"
+                                className="py-2 block text-xs text-(--foreground-2) hover:text-(--foreground)"
                             >
                                 Github
                             </a>
@@ -100,7 +100,7 @@ export default function Header({ user }: { user: User | null }) {
                     </div>
                 </div>
                 <div className="group relative py-5">
-                    <Link href="/projects" className="px-7 h-12 flex items-center justify-center text-(--foreground) border-solid rounded-xl hover:bg-(--subBG)">
+                    <Link href="/projects" className="px-7 h-12 flex items-center justify-center text-(--foreground) border-solid rounded-xl hover:bg-(--background-2)">
                         Projects
                     </Link>
                     <div className="fixed top-20 left-1/2 -translate-x-1/2 p-5 w-[70vw] hidden flex-row gap-2 rounded-md bg-(--background) shadow-(--shad) group-hover:flex z-54 overflow-hidden">
@@ -118,7 +118,7 @@ export default function Header({ user }: { user: User | null }) {
                             </h2>
                             <a
                                 href="https://github.com/POROSIVE/Nameless-Assembly"
-                                className="py-2 block text-xs text-(--subFG) hover:text-(--foreground)"
+                                className="py-2 block text-xs text-(--foreground-2) hover:text-(--foreground)"
                             >
                                 Nameless Assembly
                             </a>
@@ -129,13 +129,13 @@ export default function Header({ user }: { user: User | null }) {
                             </h2>
                             <a
                                 href="https://github.com/Qwidio/CrossGate-Community-Collection"
-                                className="py-2 block text-xs text-(--subFG) hover:text-(--foreground)"
+                                className="py-2 block text-xs text-(--foreground-2) hover:text-(--foreground)"
                             >
                                 CGCC
                             </a>
                             <a
                                 href="#"
-                                className="py-2 block text-xs text-(--subFG) hover:text-(--foreground)"
+                                className="py-2 block text-xs text-(--foreground-2) hover:text-(--foreground)"
                             >
                                 Cross Portal
                             </a>
@@ -146,7 +146,7 @@ export default function Header({ user }: { user: User | null }) {
                             </h2>
                             <a
                                 href="https://github.com/Qwidio/CrossGate-Community-Collection/releases"
-                                className="py-2 block text-xs text-(--subFG) hover:text-(--foreground)"
+                                className="py-2 block text-xs text-(--foreground-2) hover:text-(--foreground)"
                             >
                                 CGCC Launcher
                             </a>
@@ -154,7 +154,7 @@ export default function Header({ user }: { user: User | null }) {
                     </div>
                 </div>
                 <div className="group relative py-5">
-                    <button className="px-7 h-12 inline-block items-center justify-center text-(--foreground) border-solid rounded-xl hover:bg-(--subBG)">
+                    <button className="px-7 h-12 inline-block items-center justify-center text-(--foreground) border-solid rounded-xl hover:bg-(--background-2)">
                         Resources
                     </button>
                     <div className="fixed top-20 left-1/2 -translate-x-1/2 p-5 w-[70vw] hidden flex-row gap-2 rounded-md bg-(--background) shadow-(--shad) group-hover:flex z-54 overflow-hidden">
@@ -172,25 +172,25 @@ export default function Header({ user }: { user: User | null }) {
                             </h2>
                             <a
                                 href="#"
-                                className="py-2 block text-xs text-(--subFG) hover:text-(--foreground)"
+                                className="py-2 block text-xs text-(--foreground-2) hover:text-(--foreground)"
                             >
                                 Nameless Assembly
                             </a>
                             <a
                                 href="#"
-                                className="py-2 block text-xs text-(--subFG) hover:text-(--foreground)"
+                                className="py-2 block text-xs text-(--foreground-2) hover:text-(--foreground)"
                             >
                                 CGCC
                             </a>
                             <a
                                 href="#"
-                                className="py-2 block text-xs text-(--subFG) hover:text-(--foreground)"
+                                className="py-2 block text-xs text-(--foreground-2) hover:text-(--foreground)"
                             >
                                 Cross Portal
                             </a>
                             <a
                                 href="#"
-                                className="py-2 block text-xs text-(--subFG) hover:text-(--foreground)"
+                                className="py-2 block text-xs text-(--foreground-2) hover:text-(--foreground)"
                             >
                                 Cross Portal API
                             </a>
@@ -201,13 +201,13 @@ export default function Header({ user }: { user: User | null }) {
                             </h2>
                             <a
                                 href="#"
-                                className="py-2 block text-xs text-(--subFG) hover:text-(--foreground)"
+                                className="py-2 block text-xs text-(--foreground-2) hover:text-(--foreground)"
                             >
                                 Analytics
                             </a>
                             <a
                                 href="#"
-                                className="py-2 block text-xs text-(--subFG) hover:text-(--foreground)"
+                                className="py-2 block text-xs text-(--foreground-2) hover:text-(--foreground)"
                             >
                                 Cloud Backup
                             </a>
@@ -218,19 +218,19 @@ export default function Header({ user }: { user: User | null }) {
                             </h2>
                             <a
                                 href="#"
-                                className="py-2 block text-xs text-(--subFG) hover:text-(--foreground)"
+                                className="py-2 block text-xs text-(--foreground-2) hover:text-(--foreground)"
                             >
                                 Catalogue
                             </a>
                             <a
                                 href="#"
-                                className="py-2 block text-xs text-(--subFG) hover:text-(--foreground)"
+                                className="py-2 block text-xs text-(--foreground-2) hover:text-(--foreground)"
                             >
                                 Inventory
                             </a>
                             <a
                                 href="#"
-                                className="py-2 block text-xs text-(--subFG) hover:text-(--foreground)"
+                                className="py-2 block text-xs text-(--foreground-2) hover:text-(--foreground)"
                             >
                                 Markets
                             </a>
@@ -241,7 +241,7 @@ export default function Header({ user }: { user: User | null }) {
             {user ? (
             <>
             <Link
-            className="px-5 h-12 flex items-center justify-center text-(--foreground) border-solid rounded-xl hover:bg-(--subBG)"
+            className="px-5 h-12 flex items-center justify-center text-(--foreground) border-solid rounded-xl hover:bg-(--background-2)"
             href="/dashboard"
             >
             Dashboard
@@ -249,7 +249,7 @@ export default function Header({ user }: { user: User | null }) {
             </>
             ) : (
             <Link
-            className="px-5 h-12 flex items-center justify-center text-(--foreground) border-solid rounded-xl hover:bg-(--subBG)"
+            className="px-5 h-12 flex items-center justify-center text-(--foreground) border-solid rounded-xl hover:bg-(--background-2)"
             href="/login"
             >
             Sign in

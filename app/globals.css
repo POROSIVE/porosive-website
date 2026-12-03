@@ -3,9 +3,9 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
-  --subBG: var(--color-zinc-200);
-  --subFG: var(--color-zinc-700);
-  --FG3: var(--color-zinc-500);
+  --background-2: var(--color-zinc-200);
+  --foreground-2: var(--color-zinc-700);
+  --foreground-3: var(--color-zinc-500);
   --nav: #fdfdfdce;
   --surface: #27272a;
   --borders: #52525b;
@@ -20,12 +20,12 @@
   [data-theme="dark"] {
     --background: #18181b;
     --foreground: #f4f4f5;
-    --subBG: var(--color-zinc-800);
-    --subFG: var(--color-zinc-300);
-    --FG3: var(--color-zinc-400);
+    --background-2: var(--color-zinc-800);
+    --foreground-2: var(--color-zinc-300);
+    --foreground-3: var(--color-zinc-400);
     --nav: #1b1b1bab;
-    --surface: #27272a;
-    --borders: #7b7b7e;
+    --surface: #d7d7e2;
+    --borders: #8b8b8f;
     --muted: #a1a1aa;
     --accent: #60a5fa;
     --shad: 0 2px 15px var(--color-zinc-100);

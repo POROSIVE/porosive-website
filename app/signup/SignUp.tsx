@@ -73,35 +73,35 @@ export default function SignUpForm() {
             <input 
               type="username" name="username" id="username" value={username}
               onChange={(e) => setUsername(e.target.value)}
-              className="p-2 w-full text-lg text-(--subFG) border border-solid border-black rounded-lg"
+              className="p-2 w-full text-lg text-(--foreground-2) border border-solid border-black rounded-lg"
               placeholder="Write your username"
               required
             />
           </div>
           <div className="w-full flex flex-col text-base font-medium">
             <label
-              className="py-2 w-full text-lg font-bold text-(--subFG)"
+              className="py-2 w-full text-lg font-bold text-(--foreground-2)"
             >
               Email
             </label>
             <input 
               type="email" name="email" id="email" value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="p-2 w-full text-lg text-(--subFG) border border-solid border-black rounded-lg"
+              className="p-2 w-full text-lg text-(--foreground-2) border border-solid border-black rounded-lg"
               placeholder="Use valid email to send confirmation"
               required
             />
           </div>
           <div className="w-full flex flex-col text-base font-medium">
             <label
-              className="py-2 w-full text-lg font-bold text-(--subFG)"
+              className="py-2 w-full text-lg font-bold text-(--foreground-2)"
             >
               Password
             </label>
             <input 
               type="password" name="password" id="password" value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="p-2 w-full text-lg text-(--subFG) border border-solid border-black rounded-lg"
+              className="p-2 w-full text-lg text-(--foreground-2) border border-solid border-black rounded-lg"
               placeholder="Enter New..."
               required
             />
@@ -113,7 +113,7 @@ export default function SignUpForm() {
               Already Have Account?
             </a>
             <button
-              className="px-6 py-2 text-center text-(--subFG) font-bold border border-solid border-black rounded-lg transition-colors hover:text-(--foreground) hover:bg-(--subBG)"
+              className="px-6 py-2 text-center text-(--foreground-2) font-bold border border-solid border-black rounded-lg transition-colors hover:text-(--foreground) hover:bg-(--background-2)"
               type="submit" disabled={loading}>
                 {loading ? 'Creating account...' : 'Sign up'}
             </button>

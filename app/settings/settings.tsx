@@ -141,7 +141,7 @@ export default function SettingsUI({
 
   return (
     <main className="p-3.5 w-full portrait:max-w-[100vh] min-h-lvh flex flex-col items-center gap-0.5 overflow-x-hidden">
-      <div className="mt-25 px-4 w-[75%] portrait:max-w-[100vh] flex justify-between overflow-hidden bg-(--subBG) border border-solid border-zinc-600 rounded-lg shadow-lg">
+      <div className="mt-25 px-4 w-[75%] portrait:max-w-[100vh] flex justify-between overflow-hidden bg-(--background-2) border border-solid border-zinc-600 rounded-lg shadow-lg">
         <h2 className="text-2xl leading-15 tracking-tight text-foreground">
           Settings
         </h2>
@@ -153,7 +153,7 @@ export default function SettingsUI({
       </div>
 
       <div className="mt-5 w-[75%] portrait:max-w-[100vh] flex flex-col gap-3">
-        <section className="p-6 w-full flex flex-col gap-5 overflow-hidden bg-(--subBG) border border-solid border-zinc-600 rounded-lg shadow-lg">
+        <section className="p-6 w-full flex flex-col gap-5 overflow-hidden bg-(--background-2) border border-solid border-zinc-600 rounded-lg shadow-lg">
           <div>
             <h2 className="text-xl font-bold foreground">
               Account
@@ -206,7 +206,7 @@ export default function SettingsUI({
           />
         </section>
 
-        <section className="p-6 w-full flex flex-col gap-5 overflow-hidden bg-(--subBG) border border-solid border-zinc-600 rounded-lg shadow-lg">
+        <section className="p-6 w-full flex flex-col gap-5 overflow-hidden bg-(--background-2) border border-solid border-zinc-600 rounded-lg shadow-lg">
           <h2 className="text-xl font-bold foreground">
             Appearance
           </h2>
@@ -271,7 +271,7 @@ export default function SettingsUI({
           />
         </section>
 
-        <section className="p-6 w-full flex flex-col gap-5 overflow-hidden bg-(--subBG) border border-solid border-zinc-600 rounded-lg shadow-lg">
+        <section className="p-6 w-full flex flex-col gap-5 overflow-hidden bg-(--background-2) border border-solid border-zinc-600 rounded-lg shadow-lg">
           <h2 className="text-xl font-bold foreground">
             Accessibility
           </h2>
@@ -314,7 +314,7 @@ export default function SettingsUI({
           />
         </section>
 
-        <section className="p-6 w-full flex flex-col gap-5 overflow-hidden bg-(--subBG) border border-solid border-zinc-600 rounded-lg shadow-lg">
+        <section className="p-6 w-full flex flex-col gap-5 overflow-hidden bg-(--background-2) border border-solid border-zinc-600 rounded-lg shadow-lg">
           <h2 className="text-xl font-bold foreground">
             Public profile
           </h2>
@@ -389,7 +389,7 @@ function SaveButton({
       type="button"
       onClick={onClick}
       disabled={saving}
-      className="mt-2 self-start rounded-md border border-zinc-700 bg-(--background) px-4 py-2 text-sm font-semibold foreground transition hover:bg-(--subBG) disabled:cursor-not-allowed disabled:opacity-50"
+      className="mt-2 self-start rounded-md border border-zinc-700 bg-(--background) px-4 py-2 text-sm font-semibold foreground transition hover:bg-(--background-2) disabled:cursor-not-allowed disabled:opacity-50"
     >
       {saving ? "Saving..." : "Save changes"}
     </button>

@@ -1,3 +1,6 @@
+# Research references
+for my own self references while making this project
+
 ## next.js and the related component
 - [Next.js Docs](https://nextjs.org/docs).
 - [Refer to this for starting out](https://nextjs.org/docs/app/getting-started/installation#quick-start).
@@ -9,6 +12,9 @@
 
 ## supabase because the project seemingly not complicated enough
 - [docs](https://supabase.com/docs/).
+- [some transaction refs](https://stackoverflow.com/questions/77052193/ddg#77052403).
+- [coll level security](https://stackoverflow.com/questions/72756376/supabase-solutions-for-column-level-security).
+- ['new row violates row-level security policy for table "objects"'](https://stackoverflow.com/questions/74302341/supabase-bucket-new-row-violates-row-level-security-policy-for-table-objects).
 
 
 ## styling

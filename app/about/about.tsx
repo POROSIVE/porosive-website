@@ -16,13 +16,13 @@ export default function AboutPage() {
           </Fades>
           <Fades delay={100}>
           <p
-            className="w-full h-12 text-xl font-bold text-(--subFG)">
+            className="w-full h-12 text-xl font-bold text-(--foreground-2)">
             Creating paradoxes
           </p>
           </Fades>
           <Fades delay={200}>
           <Link
-            className="relative px-8 w-fit h-12 flex items-center justify-center text-(--FG3) bg-(--background) border border-solid rounded-full transition-colors hover:text-(--foreground) overflow-hidden hoverable"
+            className="relative px-8 w-fit h-12 flex items-center justify-center text-(--foreground-3) bg-(--background) border border-solid rounded-full transition-colors hover:text-(--foreground) overflow-hidden hoverable"
             href="/">
             home
           </Link>
@@ -46,7 +46,7 @@ export default function AboutPage() {
             <h1 className="w-full text-5xl font-semibold leading-15 tracking-tight text-(--foreground)">
               Mission
             </h1>
-            <p className="w-full h-12 text-lg font-bold text-(--subFG)">
+            <p className="w-full h-12 text-lg font-bold text-(--foreground-2)">
               Provide the best output that we can for our Audience and Developers
             </p>
           </div>
@@ -54,7 +54,7 @@ export default function AboutPage() {
             <h1 className="w-full text-5xl font-semibold leading-15 tracking-tight text-(--foreground)">
               Values
             </h1>
-            <p className="w-full h-12 text-lg font-bold text-(--subFG)">
+            <p className="w-full h-12 text-lg font-bold text-(--foreground-2)">
               Maintaining consistency across our product and provide the most best user experiences 
             </p>
           </div>
