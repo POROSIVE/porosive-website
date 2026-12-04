@@ -49,7 +49,7 @@ export default function ProjectPage({ totalCommits, repoCount }: Props) {
         <div className="relative mt-20 px-6 w-[75%] portrait:max-w-[100vh] flex items-center gap-6">
           <a 
           className="relative px-5 py-4 w-[33%] aspect-3/2 flex flex-col shadow-(--drop) hover:-translate-1.5 hover:shadow-(--drop-h) transition duration-150 ease-in-out border border-solid  border-(--borders) rounded-xl"
-          href="https://github.com/Qwidio/CrossGate-Community-Collection"
+          href="https://github.com/POROSIVE/Tesserarius"
           >
             <Image
               className="absolute inset-0 max-w-full max-h-full object-cover opacity-10"

@@ -1,13 +1,11 @@
-import type { Metadata } from "next"
+import type { Metadata } from "next";
 import AboutPage from "./about";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "",
+  description: "POROSIVE — an independent software studio building open source tools, platforms, and games.",
 };
 
-export default function about() {
-  return (
-    <AboutPage />
-  );
+export default function About() {
+  return <AboutPage />;
 }
