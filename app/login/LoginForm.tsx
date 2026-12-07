@@ -43,6 +43,7 @@ export default function LoginForm() {
           <Image
             className={`${theme === "dark" ? "invert brightness-0" : ""}w-full h-full aspect-square object-contain`}
             src="/prsvlogocut.png"
+            loading="eager"
             alt="prsv logo"
             width={500}
             height={500}

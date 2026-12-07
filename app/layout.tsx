@@ -18,7 +18,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: { 
     default: "POROSIVE", 
-    template: "%s | POROSIVE", 
+    template: "POROSIVE / %s", 
     }, 
     description: "A Software Studio", 
   };
