@@ -9,7 +9,7 @@ import {
 } from "react";
 import { createClient } from "@/utils/lib/supabase/client";
 
-type Theme = "system" | "light" | "dark";
+type Theme = "light" | "dark";
 
 type Settings = {
   appearance: {
@@ -26,7 +26,7 @@ type Settings = {
 
 const defaultSettings: Settings = {
   appearance: {
-    theme: "system",
+    theme: "light",
     accent: "blue",
     fontSize: "medium",
     reducedMotion: false,

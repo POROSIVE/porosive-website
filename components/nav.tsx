@@ -17,6 +17,7 @@ export default function Header({ user }: { user: User | null }) {
                 <Image
                     className={`${theme === "dark" ? "invert brightness-0" : ""} relative w-25 object-contain`}
                     src="/prsvlogocut.png"
+                    loading="eager"
                     alt="prsv logo"
                     width={120}
                     height={60}
@@ -43,24 +44,24 @@ export default function Header({ user }: { user: User | null }) {
                                 Info
                             </h2>
                             <p className="px-4 block text-(--foreground) z-100">
-                                Get the to know more about our organization
+                                Get to know more about our studio
                             </p>
                         </div>
                         <div className="relative px-12 flex flex-col">
                             <h2 className="py-2 block text-xl text-(--foreground) z-100">
-                                Forums <span className="text-(--foreground-3)">(soon)</span>
+                                Forums
                             </h2>
                             <Link
-                                href="#"
+                                href="/forum?category=announcement"
                                 className="py-2 block text-xs text-(--foreground-2) hover:text-(--foreground)"
                             >
-                                Announcement
+                                Announcements
                             </Link>
                             <Link
-                                href="#"
+                                href="/forum"
                                 className="py-2 block text-xs text-(--foreground-2) hover:text-(--foreground)"
                             >
-                                Latest Updates
+                                Latest Threads
                             </Link>
                         </div>
                         <div className="relative px-12 flex flex-col">
@@ -74,10 +75,10 @@ export default function Header({ user }: { user: User | null }) {
                                 About
                             </Link>
                             <Link
-                                href="#"
+                                href="/projects"
                                 className="py-2 block text-xs text-(--foreground-2) hover:text-(--foreground)"
                             >
-                                Timeline
+                                Projects
                             </Link>
                         </div>
                         <div className="relative px-12 flex flex-col">
@@ -85,16 +86,16 @@ export default function Header({ user }: { user: User | null }) {
                                 Socials
                             </h2>
                             <a
-                                href="#"
+                                href="https://www.youtube.com/@POROSIVE"
                                 className="py-2 block text-xs text-(--foreground-2) hover:text-(--foreground)"
                             >
-                                Youtube
+                                YouTube
                             </a>
                             <a
-                                href="#"
+                                href="https://github.com/POROSIVE"
                                 className="py-2 block text-xs text-(--foreground-2) hover:text-(--foreground)"
                             >
-                                Github
+                                GitHub
                             </a>
                         </div>
                     </div>
@@ -122,78 +123,84 @@ export default function Header({ user }: { user: User | null }) {
                             >
                                 Nameless Assembly
                             </a>
+                            <a
+                                href="https://github.com/POROSIVE/ordered"
+                                className="py-2 block text-xs text-(--foreground-2) hover:text-(--foreground)"
+                            >
+                                O.R.D.E.R.E.D
+                            </a>
                         </div>
                         <div className="relative px-12 flex flex-col">
                             <h2 className="py-2 block text-xl text-(--foreground) z-100">
                                 Platforms/Services
                             </h2>
                             <a
-                                href="https://github.com/Qwidio/CrossGate-Community-Collection"
+                                href="https://github.com/POROSIVE/Signifer"
                                 className="py-2 block text-xs text-(--foreground-2) hover:text-(--foreground)"
                             >
-                                CGCC
+                                Signifer
                             </a>
                             <a
-                                href="#"
+                                href="https://github.com/POROSIVE/Tesserarius"
                                 className="py-2 block text-xs text-(--foreground-2) hover:text-(--foreground)"
                             >
-                                Cross Portal
+                                Tesserarius
                             </a>
+                            <Link
+                                href="/portal"
+                                className="py-2 block text-xs text-(--foreground-2) hover:text-(--foreground)"
+                            >
+                                Help Portal
+                            </Link>
                         </div>
                         <div className="relative px-12 flex flex-col">
                             <h2 className="py-2 block text-xl text-(--foreground) z-100">
                                 Apps
                             </h2>
                             <a
-                                href="https://github.com/Qwidio/CrossGate-Community-Collection/releases"
+                                href="https://github.com/POROSIVE/Tesserarius/releases"
                                 className="py-2 block text-xs text-(--foreground-2) hover:text-(--foreground)"
                             >
-                                CGCC Launcher
+                                Tesserarius Launcher
                             </a>
                         </div>
                     </div>
                 </div>
                 <div className="group relative py-5">
-                    <button className="px-7 h-12 inline-block items-center justify-center text-(--foreground) border-solid rounded-xl hover:bg-(--background-2)">
+                    <Link href="/portal" className="px-7 h-12 flex items-center justify-center text-(--foreground) border-solid rounded-xl hover:bg-(--background-2)">
                         Resources
-                    </button>
+                    </Link>
                     <div className="fixed top-20 left-1/2 -translate-x-1/2 p-5 w-[70vw] hidden flex-row gap-2 rounded-md bg-(--background) shadow-(--shad) group-hover:flex z-54 overflow-hidden">
                         <div className="relative mr-auto my-auto py-2 w-[25vh] h-[25vh] rounded-md flex flex-col gap-2 overflow-hidden">
                             <h2 className="px-4 block text-2xl text-(--foreground) z-100">
                                 Resources
                             </h2>
                             <p className="px-4 block text-(--foreground) z-100">
-                                Everything you might need to know about our projects & tools.
+                                Everything you might need to know about our projects &amp; tools.
                             </p>
                         </div>
                         <div className="relative px-12 flex flex-col">
                             <h2 className="py-2 block text-xl text-(--foreground) z-100">
                                 Documentation
                             </h2>
-                            <a
-                                href="#"
+                            <Link
+                                href="/help"
+                                className="py-2 block text-xs text-(--foreground-2) hover:text-(--foreground)"
+                            >
+                                All Project Docs
+                            </Link>
+                            <Link
+                                href="/help/nameless-assembly"
                                 className="py-2 block text-xs text-(--foreground-2) hover:text-(--foreground)"
                             >
                                 Nameless Assembly
-                            </a>
-                            <a
-                                href="#"
+                            </Link>
+                            <Link
+                                href="/help/Tesserarius"
                                 className="py-2 block text-xs text-(--foreground-2) hover:text-(--foreground)"
                             >
-                                CGCC
-                            </a>
-                            <a
-                                href="#"
-                                className="py-2 block text-xs text-(--foreground-2) hover:text-(--foreground)"
-                            >
-                                Cross Portal
-                            </a>
-                            <a
-                                href="#"
-                                className="py-2 block text-xs text-(--foreground-2) hover:text-(--foreground)"
-                            >
-                                Cross Portal API
-                            </a>
+                                Tesserarius
+                            </Link>
                         </div>
                         <div className="relative px-12 flex flex-col">
                             <h2 className="py-2 block text-xl text-(--foreground) z-100">
@@ -211,29 +218,29 @@ export default function Header({ user }: { user: User | null }) {
                             >
                                 Cloud Backup
                             </a>
+                            <a
+                                href="#"
+                                className="py-2 block text-xs text-(--foreground-2) hover:text-(--foreground)"
+                            >
+                                Signifer
+                            </a>
                         </div>
                         <div className="relative px-12 flex flex-col">
                             <h2 className="py-2 block text-xl text-(--foreground) z-100">
-                                Cross Portal
+                                Help Portal
                             </h2>
-                            <a
-                                href="#"
+                            <Link
+                                href="/portal"
                                 className="py-2 block text-xs text-(--foreground-2) hover:text-(--foreground)"
                             >
-                                Catalogue
-                            </a>
-                            <a
-                                href="#"
+                                Portal Home
+                            </Link>
+                            <Link
+                                href="/forum"
                                 className="py-2 block text-xs text-(--foreground-2) hover:text-(--foreground)"
                             >
-                                Inventory
-                            </a>
-                            <a
-                                href="#"
-                                className="py-2 block text-xs text-(--foreground-2) hover:text-(--foreground)"
-                            >
-                                Markets
-                            </a>
+                                Support Forum
+                            </Link>
                         </div>
                     </div>
                 </div>

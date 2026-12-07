@@ -14,12 +14,13 @@ export default function Footer() {
             <Image
               className={`${theme === "dark" ? "invert brightness-0" : ""} w-30 object-contain`}
               src="/prsvlogocut.png"
+              loading="eager"
               alt="prsv logo"
               width={200}
               height={100}
               priority
             />
-            <p className="text-sm leading-6 text-muted-foreground">
+            <p className="text-sm leading-6 text-(--foreground-3)">
               In Between Spaces
             </p>
           </div>
@@ -30,16 +31,16 @@ export default function Footer() {
               <ul className="mt-4 space-y-3">
                 <li>
                   <a
-                    href="https://github.com/Qwidio/CrossGate-Community-Collection"
-                    className="text-sm text-muted-foreground transition hover:text-foreground"
+                    href="https://github.com/POROSIVE/Tesserarius"
+                    className="text-sm text-(--foreground-3) transition hover:text-(--foreground)"
                   >
-                    CGCC
+                    Tesserarius
                   </a>
                 </li>
                 <li>
                   <a
                     href="https://github.com/POROSIVE/Nameless-Assembly"
-                    className="text-sm text-muted-foreground transition hover:text-foreground"
+                    className="text-sm text-(--foreground-3) transition hover:text-(--foreground)"
                   >
                     Nameless Assembly
                   </a>
@@ -52,25 +53,25 @@ export default function Footer() {
                 <li>
                   <Link
                     href="/about"
-                    className="text-sm text-muted-foreground transition hover:text-foreground"
+                    className="text-sm text-(--foreground-3) transition hover:text-(--foreground)"
                   >
                     About
                   </Link>
                 </li>
                 <li>
                   <Link
-                    href="#"
-                    className="text-sm text-muted-foreground transition hover:text-foreground"
+                    href="/projects"
+                    className="text-sm text-(--foreground-3) transition hover:text-(--foreground)"
                   >
-                    Careers
+                    Projects
                   </Link>
                 </li>
                 <li>
                   <Link
-                    href="#"
-                    className="text-sm text-muted-foreground transition hover:text-foreground"
+                    href="/portal"
+                    className="text-sm text-(--foreground-3) transition hover:text-(--foreground)"
                   >
-                    Contact
+                    Contact &amp; Support
                   </Link>
                 </li>
               </ul>
@@ -79,36 +80,28 @@ export default function Footer() {
               <h3 className="text-sm font-semibold">Resources</h3>
               <ul className="mt-4 space-y-3">
                 <li>
-                  <a
-                    href="#"
-                    className="text-sm text-muted-foreground transition hover:text-foreground"
+                  <Link
+                    href="/help"
+                    className="text-sm text-(--foreground-3) transition hover:text-(--foreground)"
                   >
                     Documentation
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a
-                    href="#"
-                    className="text-sm text-muted-foreground transition hover:text-foreground"
+                  <Link
+                    href="/portal"
+                    className="text-sm text-(--foreground-3) transition hover:text-(--foreground)"
                   >
-                    Guides
-                  </a>
+                    Help Portal
+                  </Link>
                 </li>
                 <li>
-                  <a
-                    href="#"
-                    className="text-sm text-muted-foreground transition hover:text-foreground"
+                  <Link
+                    href="/forum"
+                    className="text-sm text-(--foreground-3) transition hover:text-(--foreground)"
                   >
-                    Help Center
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#"
-                    className="text-sm text-muted-foreground transition hover:text-foreground"
-                  >
-                    Community
-                  </a>
+                    Community Forum
+                  </Link>
                 </li>
               </ul>
             </div>
@@ -118,7 +111,7 @@ export default function Footer() {
                 <li>
                   <a
                     href="https://github.com/POROSIVE"
-                    className="text-sm text-muted-foreground transition hover:text-foreground"
+                    className="text-sm text-(--foreground-3) transition hover:text-(--foreground)"
                   >
                     GitHub
                   </a>
@@ -126,7 +119,7 @@ export default function Footer() {
                 <li>
                   <a
                     href="https://www.youtube.com/@POROSIVE"
-                    className="text-sm text-muted-foreground transition hover:text-foreground"
+                    className="text-sm text-(--foreground-3) transition hover:text-(--foreground)"
                   >
                     YouTube
                   </a>
@@ -135,27 +128,27 @@ export default function Footer() {
             </div>
           </div>
         </div>
-        <div className="my-12 h-px bg-border" />
-        <div className="flex flex-col gap-4 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+        <div className="my-12 h-px bg-(--borders-soft)" />
+        <div className="flex flex-col gap-4 text-sm text-(--foreground-3) sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {new Date().getFullYear()} POROSIVE. All rights reserved.
           </p>
           <div className="flex gap-6">
             <a
               href="/privacy"
-              className="transition hover:text-foreground"
+              className="transition hover:text-(--foreground)"
             >
               Privacy
             </a>
             <a
               href="/terms"
-              className="transition hover:text-foreground"
+              className="transition hover:text-(--foreground)"
             >
               Terms
             </a>
             <a
               href="/cookies"
-              className="transition hover:text-foreground"
+              className="transition hover:text-(--foreground)"
             >
               Cookies
             </a>

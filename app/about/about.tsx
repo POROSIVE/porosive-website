@@ -20,7 +20,6 @@ const things = [
 export default function AboutPage() {
   const { settings } = useSettings();
   const theme = settings.appearance.theme;
-
   return (
     <main className="p-3.5 w-full portrait:max-w-[100vh] min-h-lvh flex flex-col items-center justify-center gap-16 pb-24 overflow-x-hidden">
       <section className="mt-[12vh] px-4 w-[75%] portrait:w-full min-h-[70vh] portrait:min-h-fit flex portrait:flex-col items-center justify-between gap-10">
@@ -95,7 +94,7 @@ export default function AboutPage() {
             </h2>
             <p className="text-lg font-medium leading-relaxed text-(--foreground-2)">
               Consistenct, transparent, and open for changes. Focusing on the best experiences
-              that respect the people's time.
+              that respect the people&apos;s time.
             </p>
           </div>
         </div>
@@ -104,10 +103,10 @@ export default function AboutPage() {
       <Fades delay={360} className="px-4 w-[75%] portrait:w-full flex flex-col gap-8">
         <div className="flex portrait:flex-col items-baseline justify-between gap-2">
           <h2 className="text-4xl font-semibold tracking-tight text-(--foreground)">
-            Our best tool
+            Our inhouse tools
           </h2>
           <p className="text-sm text-(--foreground-3)">
-            The infrastructure that enable us creating games for everyone
+            Projects made to help us create more
           </p>
         </div>
 
@@ -135,7 +134,7 @@ export default function AboutPage() {
               Need support or documentation?
             </h2>
             <p className="text-sm text-(--foreground-3)">
-              Browse product guides or join the discussion in the Help Portal.
+              Browse project guides or join the discussion in the Help Portal.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">

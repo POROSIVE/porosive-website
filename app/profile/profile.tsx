@@ -29,7 +29,6 @@ export default function Profile({ user, profile, stats, dates, times }: Props) {
       <div className="min-h-lvh w-full overflow-x-hidden px-4 py-10 sm:px-6">
         <div className="mt-10 mx-auto flex w-full max-w-5xl flex-col">
           <header className="rounded-t-md overflow-hidden">
-            {/* to be changed with dynamic banners */}
             <Image
               className={`${theme === "dark" ? "invert" : ""} w-full aspect-10/2 object-cover z-1`}
               src="/contoour.png"
@@ -48,17 +47,11 @@ export default function Profile({ user, profile, stats, dates, times }: Props) {
                 <h2 className="truncate text-2xl font-semibold tracking-tight text-(--foreground)">
                   {displayName}
                 </h2>
-                <p className="mt-1 truncate text-sm text-(--foreground-2)">
-                  {user.email ?? "No Email"}
-                </p>
+                {dates && (
+                <p className="mt-1 truncate text-sm text-(--foreground-2)">{dates}</p>
+                )}
               </div>
             </div>
-            {dates && (
-              <p className="shrink-0 text-sm text-(--foreground-2)">
-                {dates}
-                {times ? ` · ${times}` : ""}
-              </p>
-            )}
           </section>
           <section aria-labelledby="stats">
             <div className="mb-3 flex items-end justify-between gap-4">
@@ -70,7 +63,7 @@ export default function Profile({ user, profile, stats, dates, times }: Props) {
                   Account stats
                 </h2>
                 <p className="mt-1 text-sm text-(--foreground-2)">
-                  A quick overview of your activity.
+                  A quick overview of your account activity.
                 </p>
               </div>
               <span className="text-sm text-(--foreground-2)">
@@ -98,7 +91,7 @@ export default function Profile({ user, profile, stats, dates, times }: Props) {
               <div className="rounded-xl border border-dashed border-zinc-600 px-5 py-8 text-center">
                 <p className="font-medium text-(--foreground)">No stats yet</p>
                 <p className="mt-1 text-sm text-(--foreground-2)">
-                  Your activity stats will appear here when available.
+                  Activity stats will appear here when available.
                 </p>
               </div>
             )}

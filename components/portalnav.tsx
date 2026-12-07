@@ -5,9 +5,7 @@ import { useSettings } from "@/components/settings_provider";
 import { IconMask } from "@/components/IconMask";
 import Link from "next/link";
 
-type NavProps = {
-    user: User | null,
-}
+type NavProps = { user: User | null }
 
 export default function PortalHeader({ user }: NavProps) {
   const { settings } = useSettings();
@@ -31,6 +29,7 @@ export default function PortalHeader({ user }: NavProps) {
                 <Image
                     className={`${theme === "dark" ? "invert brightness-0" : ""} relative w-25 object-contain`}
                     src="/prsvlogocut.png"
+                    loading="eager"
                     alt="prsv logo"
                     width={120}
                     height={60}
@@ -73,21 +72,22 @@ export default function PortalHeader({ user }: NavProps) {
             </div>
         </div>
         <div id="sidenav" className="fixed top-0 left-0 w-full h-screen hidden z-900">
-            <div className="relative w-fit min-w-[25%] max-w-[100vh] h-screen flex flex-col bg-(--background) border-solid rounded-r-2xl overflow-hidden z-999">
-                <div className="mt-1 px-5 py-4 w-full flex justify-between border-b border-solid border-zinc-400">
-                    <a
+            <div className="relative w-full md:w-fit min-w-[25%] max-w-[100vh] h-screen flex flex-col bg-(--background) border-solid rounded-r-2xl overflow-hidden z-999">
+                <div className="mt-1 px-5 py-4 w-full flex justify-between border-b border-solid border-(--borders-soft)">
+                    <Link
                         href="/"
                         className="relative w-fit flex"
                     >
                         <Image
                             className={`${theme === "dark" ? "invert brightness-0" : ""} relative w-25 object-contain`}
                             src="/prsvlogocut.png"
+                            loading="eager"
                             alt="prsv logo"
                             width={200}
                             height={200}
                             priority
                         />
-                    </a>
+                    </Link>
                     <button
                         className="text-xl font-sans font-extralight text-(--foreground) hover:cursor-pointer"
                         onClick={() => {
@@ -97,57 +97,45 @@ export default function PortalHeader({ user }: NavProps) {
                         X
                     </button>
                 </div>
-                <div className="px-5 py-2 w-full flex flex-col gap-0.5 border-b border-solid border-zinc-400">
-                    <a
+                <div className="px-5 py-2 w-full flex flex-col gap-0.5 border-b border-solid border-(--borders-soft)">
+                    <Link
                         href="/dashboard"
                         className="px-1.5 py-1 w-full block text-(--foreground) hover:bg-(--background-2) rounded-md"
                     >
                         Dashboard
-                    </a>
-                    <a
-                        href="#"
+                    </Link>
+                    <Link
+                        href="/portal"
                         className="px-1.5 py-1 w-full block text-(--foreground) hover:bg-(--background-2) rounded-md"
                     >
-                        Forum (soon)
-                    </a>
-                    <a
-                        href="/catalog"
+                        Portal
+                    </Link>
+                    <Link
+                        href="/forum"
                         className="px-1.5 py-1 w-full block text-(--foreground) hover:bg-(--background-2) rounded-md"
                     >
-                        Catalogue
-                    </a>
-                    <a
-                        href="#"
+                        Forum
+                    </Link>
+                    <Link
+                        href="/help"
                         className="px-1.5 py-1 w-full block text-(--foreground) hover:bg-(--background-2) rounded-md"
                     >
-                        Market (soon)
-                    </a>
-                    <a
-                        href="#"
-                        className="px-1.5 py-1 w-full block text-(--foreground) hover:bg-(--background-2) rounded-md"
-                    >
-                        Inventory (soon)
-                    </a>
+                        Documentation
+                    </Link>
                 </div>
                 <div className="px-5 py-2 w-full flex flex-col gap-0.5">
-                    <a
-                        href="#"
+                    <Link
+                        href="/studio"
                         className="px-1.5 py-1 w-full block text-(--foreground) hover:bg-(--background-2) rounded-md"
                     >
-                        Creator Studio (soon)
-                    </a>
-                    <a
-                        href="#"
+                        Organization Studio
+                    </Link>
+                    <Link
+                        href="/docs-editor"
                         className="px-1.5 py-1 w-full block text-(--foreground) hover:bg-(--background-2) rounded-md"
                     >
-                        Analytics (soon)
-                    </a>
-                    <a
-                        href="#"
-                        className="px-1.5 py-1 w-full block text-(--foreground) hover:bg-(--background-2) rounded-md"
-                    >
-                        Backup (soon)
-                    </a>
+                        Project Docs Editor
+                    </Link>
                 </div>
             </div>
             <div className="relative w-[75%] h-screen z-999"

@@ -10,7 +10,7 @@ type Profile = {
 
 type Settings = {
   appearance: {
-    theme: "system" | "light" | "dark";
+    theme: "light" | "dark";
     accent: string;
     fontSize: "small" | "medium" | "large";
     reducedMotion: boolean;
@@ -38,7 +38,7 @@ type Props = {
 
 const defaultSettings: Settings = {
   appearance: {
-    theme: "system",
+    theme: "light",
     accent: "blue",
     fontSize: "medium",
     reducedMotion: false,
@@ -224,7 +224,6 @@ export default function SettingsUI({
               }
               className="bg-(--background) rounded-md border border-zinc-500 px-3 py-2"
             >
-              <option value="system">System</option>
               <option value="light">Light</option>
               <option value="dark">Dark</option>
             </select>
