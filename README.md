@@ -1,34 +1,43 @@
-POROSIVE STUDIO Website in development
+# POROSIVE Website
+### About
+Official POROSIVE Studio website, Help Portal support forum, project documentation hub, and organization studio.
 
-## references
-checkout [references.md](references.md) to see development references
+### Stacks
+Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4 & Supabase
 
+## documentation
+- [references.md](references.md) listed research references for this project development <br>
+- `supabase/migrations/` SQL migrations for the Help Portal forum, project documentation, approvals, and role-based studio/admin RPCs
 
-## Running Locally
-  1. **Prequisite**: NodeJS and npm package manager
-  2. Download the source as [zip](https://github.com/POROSIVE/porosive-website/archive/refs/heads/master.zip) or via cloning:
-  ```bash
-  git clone https://github.com/POROSIVE/porosive-website.git
-  ```
-  3. create and edit .env file:
-  ```bash
-  NEXT_PUBLIC_SUPABASE_URL=SUPABASE_URL
-  NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=SUPABASE_PUBLISHABLE_KEY
-  ```
-  4. go to app directory:
-  ```bash
-  cd app/
-  ```
-  5. run the development server:
-  ```bash
-  npm run dev
-  # or
-  yarn dev
-  # or
-  pnpm dev
-  # or
-  bun dev
-  ```
-  6. Open [http://localhost:3000](http://localhost:3000) with your browser to see the result(assuming the terminal return says it run on the port:3000).
+## Running the project locally
+### Prerequisites
+On your target machine it is recommended to have:
+- Node.js 20+,
+- npm (or yarn / pnpm / bun),
+- A Supabase project
 
-## credits
+### Setup
+1. Download the [project in zip file](https://github.com/POROSIVE/porosive-website/archive/refs/heads/master.zip) and extract, or clone the repository:<br>
+```bash
+   git clone [https://github.com/POROSIVE/porosive-website.git](https://github.com/POROSIVE/porosive-website.git)
+   cd porosive-website
+```
+2. Create and edit `.env.local` in the project root with your Supabase credentials:
+```ini
+NEXT_PUBLIC_SUPABASE_URL="your_supabase_url"
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY="your_supabase_publishable_key"
+```
+3. Install dependencies and start the development server:
+```bash
+npm install
+npm run dev
+```
+4. Open [http://localhost:3000](http://localhost:3000) in your browser. For production deployment on Vercel, set the same environment variables from `.env.local` in your Vercel project settings.
+
+## Credits
+Built with [Next.js](https://nextjs.org), <br>
+[Tailwind CSS](https://tailwindcss.com), <br>
+and [Supabase](https://supabase.com) 
+
+## License
+Distributed under the Apache 2.0 License. See [LICENSE](https://www.google.com/search?q=./LICENSE) for details.
