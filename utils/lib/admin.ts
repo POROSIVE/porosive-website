@@ -14,6 +14,7 @@ export type AdminProjectRow = {
   description: string;
   project_type: string;
   repo_url: string | null;
+  image_url?: string | null;
   enabled: boolean;
   approval_status: "pending" | "approved" | "rejected";
   deleted_at: string | null;

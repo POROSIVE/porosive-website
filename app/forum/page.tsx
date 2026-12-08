@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { createClient } from "@/utils/lib/supabase/server";
 import { fetchForumThreads, fetchPublicProjects } from "@/utils/lib/portal";
+import { fetchUserSubscribedProjectIds } from "@/utils/lib/notifications";
 import ForumPage from "./forum";
 
 export const metadata: Metadata = {
@@ -24,11 +25,12 @@ export default async function Forum({ searchParams }: PageProps) {
   const params = await searchParams;
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
-  const [profileRes, projects] = await Promise.all([
+  const [profileRes, projects, subscribedProjectIds] = await Promise.all([
     user
       ? supabase.from("profiles").select("username").eq("id", user.id).single()
       : Promise.resolve({ data: null }),
     fetchPublicProjects(supabase),
+    user ? fetchUserSubscribedProjectIds(supabase, user.id) : Promise.resolve([]),
   ]);
   const { threads, schemaReady } = await fetchForumThreads(supabase, projects, user?.id ?? null, 60);
   return (
@@ -42,6 +44,7 @@ export default async function Forum({ searchParams }: PageProps) {
       initialCategory={params.category ?? "all"}
       initialQuery={params.q ?? ""}
       openComposerInitially={params.new === "1"}
+      initialSubscribedIds={subscribedProjectIds}
     />
   );
 }

@@ -20,11 +20,12 @@ type Props = {
   initialCategory: string;
   initialQuery: string;
   openComposerInitially: boolean;
+  initialSubscribedIds: string[];
 };
 
 const CATEGORIES: Array<"all" | ThreadCategory> = ["all", "support", "bug", "feature", "discussion", "announcement"];
 
-export default function ForumPage({ user, profile, projects, initialThreads, schemaReady, initialTopic, initialCategory, initialQuery, openComposerInitially }: Props) {
+export default function ForumPage({ user, profile, projects, initialThreads, schemaReady, initialTopic, initialCategory, initialQuery, openComposerInitially, initialSubscribedIds }: Props) {
   const { settings } = useSettings();
   const theme = settings.appearance.theme;
   const router = useRouter();
@@ -48,6 +49,8 @@ export default function ForumPage({ user, profile, projects, initialThreads, sch
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [votingId, setVotingId] = useState<string | null>(null);
+  const [subscribedIds, setSubscribedIds] = useState<string[]>(initialSubscribedIds);
+  const [subBusyId, setSubBusyId] = useState<string | null>(null);
   const activeProject = useMemo(
     () => projects.find((p) => p.slug === selectedTopic) ?? null,
     [projects, selectedTopic]
@@ -180,6 +183,23 @@ export default function ForumPage({ user, profile, projects, initialThreads, sch
     setVotingId(null);
   }
 
+  async function handleToggleSubscribe(projectId: string) {
+    if (!user) {
+      router.push("/login");
+      return;
+    }
+    if (subBusyId === projectId) return;
+    setSubBusyId(projectId);
+    const isSub = subscribedIds.includes(projectId);
+    const res = isSub
+      ? await supabase.from("topic_subscriptions").delete().eq("user_id", user.id).eq("project_id", projectId)
+      : await supabase.from("topic_subscriptions").insert({ user_id: user.id, project_id: projectId });
+    if (!res.error) {
+      setSubscribedIds((prev) => (isSub ? prev.filter((id) => id !== projectId) : [...prev, projectId]));
+    }
+    setSubBusyId(null);
+  }
+
   return (
     <main className="p-3.5 w-full portrait:max-w-[100vh] min-h-lvh flex flex-col items-center pb-24 overflow-x-hidden">
       <div className="mt-24 px-4 w-[75%] portrait:w-full flex flex-col gap-6">
@@ -195,8 +215,8 @@ export default function ForumPage({ user, profile, projects, initialThreads, sch
             />
             <div className="absolute inset-0 p-6 sm:p-8 flex flex-col justify-end gap-1.5">
               <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.18em] text-(--foreground-3)">
-                <Link href="/portal" className="hover:text-(--foreground)">
-                  Help Portal
+                <Link href="/forum" className="hover:text-(--foreground)">
+                  Forum
                 </Link>
                 <span>/</span>
                 <span>{activeProject ? activeProject.name : "All Topics"}</span>
@@ -211,13 +231,28 @@ export default function ForumPage({ user, profile, projects, initialThreads, sch
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
-                  {activeProject && (
-                    <Link
-                      href={`/help/${activeProject.slug}`}
-                      className="relative px-5 h-10 flex items-center justify-center text-xs font-medium text-(--foreground-2) bg-(--background) border border-solid border-(--borders-soft) rounded-full overflow-hidden hoverable"
-                    >
-                      Read Docs
-                    </Link>
+                  {user && activeProject && (
+                    <>
+                      <button
+                        type="button"
+                        disabled={subBusyId === activeProject.id}
+                        onClick={() => handleToggleSubscribe(activeProject.id)}
+                        className={`px-5 h-10 flex items-center justify-center text-xs font-semibold rounded-full border transition cursor-pointer ${
+                          subscribedIds.includes(activeProject.id)
+                            ? "border-(--borders) bg-(--foreground) text-(--background)"
+                            : "border-(--borders-soft) bg-(--background) text-(--foreground-2) hover:text-(--foreground)"
+                        }`}
+                      >
+                        {subscribedIds.includes(activeProject.id) ? "Subscribed" : "Subscribe"}
+                      </button>
+
+                      <Link
+                        href={`/help/${activeProject.slug}`}
+                        className="relative px-5 h-10 flex items-center justify-center text-xs font-medium text-(--foreground-2) bg-(--background) border border-solid border-(--borders-soft) rounded-full overflow-hidden hoverable"
+                      >
+                        Read Docs
+                      </Link>
+                    </>
                   )}
                   <button
                     type="button"

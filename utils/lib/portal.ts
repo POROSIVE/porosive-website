@@ -12,6 +12,7 @@ export type ProjectItem = {
   description: string;
   project_type: string;
   repo_url: string | null;
+  image_url: string | null;
   enabled: boolean;
   created_at: string | null;
 };
@@ -134,6 +135,7 @@ export async function fetchPublicProjects(supabase: SupabaseClient, organization
       description: typeof row.description === "string" ? row.description : "",
       project_type: typeof row.project_type === "string" && row.project_type.length > 0 ? row.project_type : "oss",
       repo_url: typeof row.repo_url === "string" ? row.repo_url : null,
+      image_url: typeof row.image_url === "string" ? row.image_url : null,
       enabled: row.enabled !== false,
       created_at: row.created_at ? String(row.created_at) : null,
     }));
