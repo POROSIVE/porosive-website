@@ -64,6 +64,18 @@ export type AdminDocRow = {
   published: boolean;
   updated_at: string;
 };
+export type AuditLogRow = {
+  id: string;
+  organization_id: string | null;
+  organization_name: string | null;
+  actor_user_id: string | null;
+  actor_username: string;
+  action: string;
+  target_type: string;
+  target_id: string | null;
+  metadata: Record<string, unknown>;
+  created_at: string;
+};
 
 export function isFounderRole(role: string|null|undefined): boolean {
   const r = (role ?? "").toLowerCase();

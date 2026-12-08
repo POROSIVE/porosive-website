@@ -26,6 +26,13 @@ export default function ProjectPage({ totalCommits, repoCount, projects }: Props
                 key={project.id}
                 className="relative px-5 py-5 min-h-56 flex flex-col justify-between bg-(--surface-card) shadow-(--drop) hover:-translate-1.5 hover:shadow-(--drop-h) transition duration-150 ease-in-out border border-solid border-(--borders) rounded-xl overflow-hidden"
               >
+                {project.image_url ? (
+                  <img
+                    className="absolute inset-0 w-full h-full object-cover opacity-20 pointer-events-none"
+                    src={project.image_url}
+                    alt={project.name}
+                  />
+                ) : (
                 <Image
                   className="absolute inset-0 max-w-full max-h-full object-cover opacity-10 pointer-events-none"
                   src="/prsvlogo.png"
@@ -34,6 +41,7 @@ export default function ProjectPage({ totalCommits, repoCount, projects }: Props
                   height={700}
                   priority
                 />
+                )}
                 <div className="relative z-10 flex items-center justify-between gap-2">
                   <span className="px-2.5 py-0.5 rounded-full text-xs font-mono border border-(--borders-soft) text-(--foreground-2) bg-(--background)">
                     {getProjectTypeLabel(project.project_type)}
