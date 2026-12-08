@@ -1,15 +1,36 @@
 "use client";
+import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import type { User } from "@supabase/supabase-js"
 import { useSettings } from "@/components/settings_provider";
 import { IconMask } from "@/components/IconMask";
 import Link from "next/link";
+import { createClient } from "@/utils/lib/supabase/client";
+import { formatRelativeTime } from "@/utils/lib/portal";
+import type { NotificationItem } from "@/utils/lib/notifications";
 
 type NavProps = { user: User | null }
 
 export default function PortalHeader({ user }: NavProps) {
   const { settings } = useSettings();
   const theme = settings.appearance.theme;
+  const supabase = useMemo(() => createClient(), []);
+  const [recentNotifs, setRecentNotifs] = useState<NotificationItem[]>([]);
+  useEffect(() => {
+    if (!user) return;
+    let active = true;
+    supabase
+        .from("user_notifications")
+        .select("id, user_id, organization_id, project_id, type, title, body, link, is_read, created_at")
+        .eq("user_id", user.id)
+        .order("created_at", { ascending: false })
+        .limit(5)
+        .then(({data}) => {
+            if (active && data) setRecentNotifs(data as NotificationItem[]);
+        });
+    return () => {active = false;};
+  }, [user, supabase]);
+  const unreadCount = recentNotifs.filter((n) => !n.is_read).length;
   return (
     <header className="fixed w-full flex backdrop-filter-[blur(10)] z-50">
         <div className="px-5 w-full portrait:max-w-[100vh] flex items-center justify-between gap-1 bg-(--nav) z-52">
@@ -35,27 +56,50 @@ export default function PortalHeader({ user }: NavProps) {
                     height={60}
                 />
             </Link>
-            <a href="/inbox" className="group relative py-3">
-                <IconMask src="/notifications-outline.svg" className="w-11 h-11 transition-colors fill-current stroke-current hover:shadow-xl" />
-                <div className="absolute right-1 hidden rounded-md border bg-(--background-2) shadow-lg group-hover:block overflow-hidden z-54">
-                    <p className="px-4 py-2 block text-xs text-(--foreground) text-nowrap hover:bg-(--background)">
-                        No new messages at the moment.
-                    </p>
+            <div className="group relative py-3">
+                <Link href="/inbox" className="relative block">
+                    <IconMask src="/notifications-outline.svg" className="w-11 h-11 transition-colors fill-current stroke-current hover:shadow-xl" />
+                    {unreadCount > 0 && (
+                        <span className="absolute top-1 right-1 w-2.5 h-2.5 rounded-full bg-(--accent-strong)" />
+                    )}
+                </Link>
+                <div className="absolute right-1 w-72 hidden rounded-md border border-(--borders-soft) bg-(--background-2) shadow-lg group-hover:block overflow-hidden z-54">
+                    {recentNotifs.length === 0 ? (
+                        <p className="px-4 py-3 block text-xs text-(--foreground) hover:bg-(--background)">
+                            No new notification at the moment.
+                        </p>
+                    ) : (
+                        <div className="flex flex-col divide-y divide-(--borders-soft)">
+                            {recentNotifs.map((n) => (
+                                <Link
+                                    key={n.id}
+                                    href={n.link || "/inbox"}
+                                    className="px-4 py-2.5 flex flex-col gap-0.5 hover:bg-(--background)"
+                                >
+                                    <div className="flex items-center justify-between gap-2">
+                                        <span className={`text-xs truncate ${n.is_read ? "text-(--foreground-2)" : "font-semibold text-(--foreground)"}`}>
+                                            {n.title}
+                                        </span>
+                                        <span className="text-[10px] font-mono text-(--foreground-3) shrink-0">
+                                            {formatRelativeTime(n.created_at)}
+                                        </span>
+                                    </div>
+                                    {n.body && <span className="text-[11px] text-(--foreground-3) truncate">{n.body}</span>}
+                                </Link>
+                            ))}
+                        </div>
+                    )}
+                    <Link
+                        href="/inbox"
+                        className="px-4 py-2 block text-center text-xs font-semibold text-(--accent-strong) bg-(--background) border-t border-(--borders-soft) hover:underline"
+                    >
+                        Open Inbox
+                    </Link>
                 </div>
-            </a>
+            </div>
             <div className="group relative py-3">
                 <IconMask src="/person.svg" className="w-11 h-11 transition-colors fill-current stroke-current hover:shadow-xl" />
                 <div className="absolute right-1 hidden rounded-md border background shadow-lg group-hover:block overflow-hidden z-54">
-                    <a
-                        href= {user ? ("#") : ("/login")}
-                        className="px-4 py-2 block text-(--foreground) bg-(--background-2) hover:bg-(--background)"
-                    >
-                        {user ? (
-                            user.email
-                        ) : (
-                            "Log in"
-                        )}
-                    </a>
                     <Link
                         href="/profile"
                         className="px-4 py-2 block text-(--foreground) bg-(--background-2) hover:bg-(--background)"
@@ -103,6 +147,12 @@ export default function PortalHeader({ user }: NavProps) {
                         className="px-1.5 py-1 w-full block text-(--foreground) hover:bg-(--background-2) rounded-md"
                     >
                         Dashboard
+                    </Link>
+                    <Link
+                        href="/inbox"
+                        className="px-1.5 py-1 w-full block text-(--foreground) hover:bg-(--background-2) rounded-md"
+                    >
+                        Inbox
                     </Link>
                     <Link
                         href="/portal"

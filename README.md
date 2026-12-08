@@ -13,8 +13,8 @@ Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4 & Supabase
 ### Prerequisites
 On your target machine it is recommended to have:
 - Node.js 20+,
-- npm (or yarn / pnpm / bun),
-- A Supabase project
+- npm (or yarn / pnpm / bun)
+Additionally, a supabase project is required to run the websites.
 
 ### Setup
 1. Download the [project in zip file](https://github.com/POROSIVE/porosive-website/archive/refs/heads/master.zip) and extract, or clone the repository:<br>
