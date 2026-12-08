@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { createClient } from "@/utils/lib/supabase/server";
-import { fetchUserMemberships, type AdminProjectRow, type OrgMemberRow } from "@/utils/lib/admin";
+import { fetchUserMemberships, type AdminProjectRow, type AuditLogRow, type OrgMemberRow } from "@/utils/lib/admin";
 import StudioUI from "./studio";
 
 export const metadata: Metadata = {
-  title: "Studio for Organizations",
+  title: "Studio",
   description: "",
 };
 
@@ -15,11 +15,11 @@ export default async function StudioPage() {
   if (!user) redirect("/login");
   const memberships = await fetchUserMemberships(supabase, user.id);
   const orgIds = memberships.map((m) => m.organization_id);
-  const [projectsRes, membersRes] = await Promise.all([
+  const [projectsRes, membersRes, auditResults] = await Promise.all([
     orgIds.length > 0
       ? supabase
           .from("projects")
-          .select("id, organization_id, slug, name, description, project_type, repo_url, enabled, approval_status, deleted_at, created_at")
+          .select("id, organization_id, slug, name, description, project_type, repo_url, image_url, enabled, approval_status, deleted_at, created_at")
           .in("organization_id", orgIds)
           .is("deleted_at", null)
           .order("created_at", { ascending: false })
@@ -30,6 +30,12 @@ export default async function StudioPage() {
           .select("organization_id, user_id, role, created_at")
           .in("organization_id", orgIds)
       : Promise.resolve({ data: [] }),
+    Promise.all(
+      orgIds.map(async (orgId) => {
+        const { data } = await supabase.rpc("org_list_audit_logs", { p_org_id: orgId, p_limit: 100 });
+        return (data ?? []) as AuditLogRow[];
+      })
+    ),
   ]);
   const memberRows = membersRes.data ?? [];
   const memberUserIds = Array.from(new Set(memberRows.map((m) => m.user_id)));
@@ -54,12 +60,14 @@ export default async function StudioPage() {
     role: m.role,
     created_at: m.created_at,
   }));
+  const auditLogs: AuditLogRow[] = auditResults.flat();
   return (
     <StudioUI
       currentUserId={user.id}
       memberships={memberships}
       initialProjects={projects}
       initialMembers={members}
+      initialAuditLogs={auditLogs}
     />
   );
 }
