@@ -44,8 +44,8 @@ export default function SignUpForm() {
     setLoading(false);
   };
   return (
-    <main className="pt-10vh px-3.5 w-full portrait:max-w-[100vh] min-h-lvh flex items-center justify-center gap-0.5 overflow-x-hidden">
-      <div className="mx-auto pt-[4vh] px-4 w-full max-w-[30%] portrait:max-w-[100vh] h-lvh portrait:h-fit flex flex-col items-center justify-between gap-6">
+    <main className="p-3.5 w-full h-screen flex items-center justify-center gap-0.5 overflow-hidden">
+      <div className="mx-auto px-5 w-full max-w-[30%] portrait:max-w-[100vh] h-lvh portrait:h-fit flex flex-col items-center justify-between gap-6">
         <Link
           href="/"
           className="mr-auto h-[10vh] max-w-20vw aspect-square flex"
@@ -60,8 +60,7 @@ export default function SignUpForm() {
             priority
           />
         </Link>
-        <form onSubmit={handleSubmit}
-         className="my-auto w-full flex flex-col gap-3 text-base font-medium">
+        <form onSubmit={handleSubmit} className="my-auto w-full flex flex-col gap-3 text-base font-medium">
           <h1 className="w-full text-4xl font-semibold tracking-tight text-(--foreground)">
             Create New Account
           </h1>
@@ -122,7 +121,7 @@ export default function SignUpForm() {
           {message && <p className="p-2 w-full text-lg hover:text-(--accent) font-semibold">{message}</p>}
         </form>
       </div>
-      <div className="my-auto px-4 w-full max-w-[65%] portrait:max-w-[100vh] h-[95vh] portrait:h-fit flex items-center justify-between gap-6 bg-cyan-200 border border-solid rounded-2xl">
+      <div className="portrait:absolute portrait:inset-0 my-auto px-4 w-full h-full flex items-center justify-between gap-6 bg-cyan-200 border border-solid rounded-2xl portrait:rounded-none z-0">
         <Image
           className="w-full h-full object-cover"
           src="/prsvlogo.png"

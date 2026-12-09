@@ -5,7 +5,7 @@ import Header from "@/components/nav";
 import PortalHeader from "@/components/portalnav";
 import Footer from "@/components/footer";
 
-const pageToHide = ["/", "/login", "/signup"];
+const pageToHide = ["/", "/login", "/signup", "/reset"];
 const loggedPage = ["/dashboard", "/settings", "/profile", "/inbox"];
 
 export default function ShellClient({ children, user }: { children: React.ReactNode; user: User | null }) {

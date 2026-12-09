@@ -35,5 +35,13 @@ const nextConfig: NextConfig = {
 
   // output: "standalone",
 };
+// FUCKING NEXT WITH ITS AGENT SHIT
+// WHY IS THIS NEED TO BE DECLARED
+module.exports = {
+  experimental: {
+    agentUpgrade: false,
+  },
+  agentRules: false,
+}
 
 export default nextConfig;
