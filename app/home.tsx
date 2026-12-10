@@ -29,7 +29,8 @@ export default function HomePage() {
           className={`${theme === "dark" ? "" : ""} relative m-auto w-8/10 h-auto md:w-auto md:h-1/2 aspect-square flex`}
           xCount={25}
           yCount={15}
-          cornerCount={2}>
+          cornerCount={2}
+          greyscale={true}>
           <Image
             className="absolute w-full h-full aspect-square object-cover rounded-xl z-100"
             src="/contoour6.png"

@@ -223,6 +223,9 @@
   .ichor-center {
     background: linear-gradient(120deg, #22d3ee, #8b5cf6, #fb7185);
   }
+  .ichor-center-greyed {
+    background: linear-gradient(120deg, #5a5a5a, #4b4b4b, #a5a5a5);
+  }
   .ichor-pinch {
     position: absolute;
     width: var(--size);
