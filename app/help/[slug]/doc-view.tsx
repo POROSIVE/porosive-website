@@ -140,7 +140,7 @@ export default function ProjectDocView({ project, allProjects, docs, initialArti
 
             <div className="pt-4 border-t border-(--borders-soft) flex flex-col gap-2">
               <Link href={`/forum?topic=${project.slug}`} className="text-xs font-semibold text-(--accent-strong) hover:underline">
-                {project.name} Support Forum →
+                {project.name} Forum →
               </Link>
               {project.repo_url && (
                 <a href={project.repo_url} target="_blank" rel="noreferrer" className="text-xs text-(--foreground-3) hover:text-(--foreground)">

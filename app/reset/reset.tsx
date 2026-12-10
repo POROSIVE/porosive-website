@@ -54,8 +54,8 @@ export default function ResetPassUI({userEmail}: Props) {
     setSaving(false);
   }
   return (
-    <main className="py-2 w-full portrait:max-w-[100vh] h-screen flex flex-col items-center gap-1 overflow-hidden">
-      <div className="px-6 py-4 w-[75%] portrait:w-full flex flex-wrap items-end justify-between gap-4 bg-(--surface-card) border border-solid border-(--borders) rounded-xl z-10">
+    <main className="w-full h-screen flex flex-col items-center overflow-hidden">
+      <div className="px-6 py-5 w-[75%] portrait:w-full flex flex-wrap items-end justify-between gap-4 bg-(--surface-card) border-x border-solid border-x-(--borders) z-10">
         <div className="flex flex-col gap-1">
           <h1 className="text-lg sm:text-xl font-semibold tracking-tight text-(--foreground)">
             Resetting as
@@ -76,7 +76,7 @@ export default function ResetPassUI({userEmail}: Props) {
           {notice.text}
         </div>
       )}
-      <section className="p-2 w-[75%] portrait:w-full h-full flex portrait:flex-col items-center justify-center gap-2 overflow-x-hidden bg-(--surface-card) border border-solid border-(--borders) rounded-xl">
+      <section className="p-2 w-[75%] portrait:w-full h-full flex portrait:flex-col items-center justify-center gap-2 overflow-x-hidden bg-(--surface-card) border-x border-solid border-x-(--borders)">
         <form onSubmit={handleSubmit} className="my-auto px-5 w-full flex flex-col gap-3 text-base font-medium z-10">
           <h2 className="w-full text-4xl font-semibold tracking-tight text-(--foreground)">
             Reset Password
@@ -140,7 +140,7 @@ export default function ResetPassUI({userEmail}: Props) {
         </form>
         <div className="portrait:absolute portrait:inset-0 my-auto px-4 w-full h-full flex items-center justify-between gap-6 bg-cyan-200 border border-solid rounded-2xl portrait:rounded-none z-0">
           <Image
-            className="w-full h-full object-cover"
+            className="invert w-full h-full object-cover"
             src="/prsvlogo.png"
             alt="prsv logo"
             width={1000}

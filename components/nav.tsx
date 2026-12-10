@@ -9,7 +9,7 @@ export default function Header({ user }: { user: User | null }) {
   const theme = settings.appearance.theme;
   return (
     <header className="fixed w-full flex backdrop-filter-[blur(20)] bg-(--nav) z-50">
-        <div className="mx-auto px-5 w-[75%] portrait:max-w-[100vh] flex items-center justify-between gap-1 z-52">
+        <div className="mx-auto px-5 w-[75%] hidden md:flex items-center justify-between gap-1 z-52">
             <Link
                 href="/"
                 className="w-25"
@@ -233,13 +233,13 @@ export default function Header({ user }: { user: User | null }) {
                                 href="/portal"
                                 className="py-2 block text-xs text-(--foreground-2) hover:text-(--foreground)"
                             >
-                                Portal Home
+                                Home
                             </Link>
                             <Link
                                 href="/forum"
                                 className="py-2 block text-xs text-(--foreground-2) hover:text-(--foreground)"
                             >
-                                Support Forum
+                                Forum
                             </Link>
                         </div>
                     </div>
@@ -262,6 +262,138 @@ export default function Header({ user }: { user: User | null }) {
             Sign in
             </Link>
             )}
+        </div>
+        <div className="px-5 py-2 w-full md:hidden flex items-center justify-between gap-1 bg-(--nav) z-52">
+            <Link
+                href="/"
+                className="mr-auto p-2 flex"
+            >
+                <Image
+                    className={`${theme === "dark" ? "invert brightness-0" : ""} relative w-25 object-contain`}
+                    src="/prsvlogocut.png"
+                    loading="eager"
+                    alt="prsv logo"
+                    width={120}
+                    height={60}
+                />
+            </Link>
+            <button
+                className="px-3 aspect-square flex items-center justify-center text-(--foreground-2) font-bold border border-solid rounded-lg borders cursor-pointer"
+                onClick={() => {
+                    const sidenav = document.getElementById('sidenav');
+                    if (sidenav) { sidenav.style.display = 'flex'; }
+                }}
+            >
+            ☰
+            </button>
+        </div>
+        <div id="sidenav" className="fixed top-0 left-0 w-full h-screen hidden z-900">
+            <div className="relative w-full md:w-fit min-w-[25%] h-screen flex flex-col bg-(--background) border-solid md:rounded-r-xl overflow-hidden z-999">
+                <div className="w-full flex justify-between border-b border-solid border-(--borders-soft)">
+                    <Link
+                        href="/"
+                        className="relative w-fit flex"
+                    >
+                        <Image
+                            className={`${theme === "dark" ? "invert brightness-0" : ""} ml-5 relative w-25 object-contain`}
+                            src="/prsvlogocut.png"
+                            loading="eager"
+                            alt="prsv logo"
+                            width={200}
+                            height={200}
+                            priority
+                        />
+                    </Link>
+                    <button
+                        className="px-4 py-2.5 text-xl font-sans font-extralight text-(--danger) hover:bg-red-500 hover:text-white cursor-pointer"
+                        onClick={() => {
+                            const sidenav = document.getElementById('sidenav');
+                            if (sidenav) { sidenav.style.display = 'none'; }
+                        }}>
+                        X
+                    </button>
+                </div>
+                <div className="px-5 py-2 w-full flex flex-col gap-0.5 border-b border-solid border-(--borders-soft)">
+                    <Link
+                        href="/"
+                        className="px-1.5 py-1 w-full block text-(--foreground) hover:bg-(--background-2) rounded"
+                    >
+                        Home
+                    </Link>
+                    <Link
+                        href="/about"
+                        className="px-1.5 py-1 w-full block text-(--foreground) hover:bg-(--background-2) rounded"
+                    >
+                        Abouts
+                    </Link>
+                    <Link
+                        href="/project"
+                        className="px-1.5 py-1 w-full block text-(--foreground) hover:bg-(--background-2) rounded"
+                    >
+                        Projects
+                    </Link>
+                    <Link
+                        href="/portal"
+                        className="px-1.5 py-1 w-full block text-(--foreground) hover:bg-(--background-2) rounded"
+                    >
+                        Portal
+                    </Link>
+                    <Link
+                        href="/forum"
+                        className="px-1.5 py-1 w-full block text-(--foreground) hover:bg-(--background-2) rounded"
+                    >
+                        Forum
+                    </Link>
+                    <Link
+                        href="/help"
+                        className="px-1.5 py-1 w-full block text-(--foreground) hover:bg-(--background-2) rounded"
+                    >
+                        Documentation
+                    </Link>
+                </div>
+                {user && (
+                <>
+                <div className="px-5 py-2 w-full flex flex-col gap-0.5">
+                    <Link
+                        href="/dashboard"
+                        className="px-1.5 py-1 w-full block text-(--foreground) hover:bg-(--background-2) rounded"
+                    >
+                        Dashboard
+                    </Link>
+                    <Link
+                        href="/profile"
+                        className="px-1.5 py-1 w-full block text-(--foreground) hover:bg-(--background-2) rounded"
+                    >
+                        Profile
+                    </Link>
+                    <Link
+                        href="/settings"
+                        className="px-1.5 py-1 w-full block text-(--foreground) hover:bg-(--background-2) rounded"
+                    >
+                        Settings
+                    </Link>
+                    <Link
+                        href="/studio"
+                        className="px-1.5 py-1 w-full block text-(--foreground) hover:bg-(--background-2) rounded"
+                    >
+                        Organization Studio
+                    </Link>
+                    <Link
+                        href="/docs-editor"
+                        className="px-1.5 py-1 w-full block text-(--foreground) hover:bg-(--background-2) rounded"
+                    >
+                        Project Docs Editor
+                    </Link>
+                </div>
+                </>
+                )}
+            </div>
+            <div className="relative md:w-[75%] h-screen z-999"
+                onClick={() => {
+                    const sidenav = document.getElementById('sidenav');
+                    if (sidenav) { sidenav.style.display = 'none'; }
+                }}>
+            </div>
         </div>
     </header>
   );

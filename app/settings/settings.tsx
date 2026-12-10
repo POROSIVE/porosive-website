@@ -1,8 +1,8 @@
 "use client"
-import Image from "next/image";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { createClient } from "@/utils/lib/supabase/client";
 import { useSettings } from "@/components/settings_provider";
+import Link from "next/link";
 
 type Profile = {
   username: string | null;
@@ -140,8 +140,8 @@ export default function SettingsUI({
   }
 
   return (
-    <main className="p-3.5 w-full portrait:max-w-[100vh] min-h-lvh flex flex-col items-center gap-0.5 overflow-x-hidden">
-      <div className="mt-25 px-4 w-[75%] portrait:max-w-[100vh] flex justify-between overflow-hidden bg-(--background-2) border border-solid border-zinc-600 rounded-lg shadow-lg">
+    <main className="p-3.5 pt-25 w-full min-h-lvh flex flex-col items-center gap-3 overflow-x-hidden">
+      <div className="px-4 w-full md:w-[75%] flex justify-between overflow-hidden bg-(--background-2) border border-solid border-zinc-600 rounded-lg shadow-(--drop)">
         <h2 className="text-2xl leading-15 tracking-tight text-foreground">
           Settings
         </h2>
@@ -151,21 +151,26 @@ export default function SettingsUI({
           </p>
         )}
       </div>
-
-      <div className="mt-5 w-[75%] portrait:max-w-[100vh] flex flex-col gap-3">
-        <section className="p-6 w-full flex flex-col gap-5 overflow-hidden bg-(--background-2) border border-solid border-zinc-600 rounded-lg shadow-lg">
-          <div>
-            <h2 className="text-xl font-bold foreground">
-              Account
-            </h2>
-
-            <p className="mt-1 text-sm text-subFG">
-              {profile?.username
-                ? `@${profile.username}`
-                : "No username set"}
-            </p>
-
-            <p className="text-sm text-subFG">{email}</p>
+      <div className="w-full md:w-[75%] flex flex-col gap-3">
+        <section className="p-6 w-full flex flex-col gap-5 overflow-hidden bg-(--background-2) border border-solid border-zinc-600 rounded-lg shadow-(--drop)">
+          <h2 className="text-xl font-bold foreground">
+            Account
+          </h2>
+          <div className="flex items-center justify-between gap-4 foreground">
+            <div className="flex flex-col">
+              <p className="mt-1 text-sm text-subFG">
+                {profile?.username
+                  ? `@${profile.username}`
+                  : "No username set"}
+              </p>
+              <p className="text-sm text-subFG">{email}</p>
+            </div>
+            <Link
+                href="/reset"
+                className="mt-2 self-start rounded-md border border-zinc-700 bg-(--background) px-4 py-2 text-sm font-semibold foreground transition hover:invert cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                Reset Password
+            </Link>
           </div>
 
           <label className="flex items-center justify-between gap-4 foreground">
@@ -206,7 +211,7 @@ export default function SettingsUI({
           />
         </section>
 
-        <section className="p-6 w-full flex flex-col gap-5 overflow-hidden bg-(--background-2) border border-solid border-zinc-600 rounded-lg shadow-lg">
+        <section className="p-6 w-full flex flex-col gap-5 overflow-hidden bg-(--background-2) border border-solid border-zinc-600 rounded-lg shadow-(--drop)">
           <h2 className="text-xl font-bold foreground">
             Appearance
           </h2>
@@ -270,7 +275,7 @@ export default function SettingsUI({
           />
         </section>
 
-        <section className="p-6 w-full flex flex-col gap-5 overflow-hidden bg-(--background-2) border border-solid border-zinc-600 rounded-lg shadow-lg">
+        <section className="p-6 w-full flex flex-col gap-5 overflow-hidden bg-(--background-2) border border-solid border-zinc-600 rounded-lg shadow-(--drop)">
           <h2 className="text-xl font-bold foreground">
             Accessibility
           </h2>
@@ -313,7 +318,7 @@ export default function SettingsUI({
           />
         </section>
 
-        <section className="p-6 w-full flex flex-col gap-5 overflow-hidden bg-(--background-2) border border-solid border-zinc-600 rounded-lg shadow-lg">
+        <section className="p-6 w-full flex flex-col gap-5 overflow-hidden bg-(--background-2) border border-solid border-zinc-600 rounded-lg shadow-(--drop)">
           <h2 className="text-xl font-bold foreground">
             Public profile
           </h2>
@@ -388,7 +393,7 @@ function SaveButton({
       type="button"
       onClick={onClick}
       disabled={saving}
-      className="mt-2 self-start rounded-md border border-zinc-700 bg-(--background) px-4 py-2 text-sm font-semibold foreground transition hover:bg-(--background-2) disabled:cursor-not-allowed disabled:opacity-50"
+      className="mt-2 self-start rounded-md border border-zinc-700 bg-(--background) px-4 py-2 text-sm font-semibold hover:invert cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
     >
       {saving ? "Saving..." : "Save changes"}
     </button>

@@ -196,7 +196,7 @@ export default function DashboardUI({ user, profile, stats, dates, times, thread
                   <div className="flex items-center justify-between gap-2 text-xs text-(--foreground-3)">
                     <div className="flex items-center gap-2">
                       {!n.is_read && <span className="w-2 h-2 rounded-full bg-(--accent-strong)" />}
-                      <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-(--background) border border-(--borders-soft) text-(--foreground)">
+                      <span className="px-2 py-0.5 rounded-full text-xs font-semibold bg-(--background) border border-(--borders-soft) text-(--foreground)">
                         {NOTIFICATION_LABELS[n.type]}
                       </span>
                       <span>•</span>

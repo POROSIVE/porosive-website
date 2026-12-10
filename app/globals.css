@@ -116,6 +116,82 @@
   }
 }
 
+@layer base {
+  html {
+    font-family: system-ui,
+      Segoe UI,
+      Roboto,
+      Helvetica,
+      Arial,
+      sans-serif,
+      Apple Color Emoji,
+      Segoe UI Emoji;
+  }
+
+  html,
+  body {
+    min-height: 100%;
+    background: var(--background);
+    color: var(--foreground);
+  }
+
+  body {
+    transition:
+      background-color 200ms ease,
+      color 200ms ease;
+  }
+
+  [data-reduced-motion="true"] *,
+  [data-reduced-motion="true"] *::before,
+  [data-reduced-motion="true"] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    .gridded-pattern {
+      animation: none;
+    }
+    .scroll-rtl-full{
+      animation: none;
+    }
+  }
+
+  [data-high-contrast="true"] {
+    --foreground: #000000;
+    --background: #ffffff;
+    --surface: #ffffff;
+    --surface-card: #ffffff;
+    --surface-hover: #f4f4f5;
+    --borders: #000000;
+    --borders-soft: #000000;
+    --muted: #000000;
+    --accent-strong: #0000ee;
+    --success: #005a00;
+    --warning: #7c2d12;
+    --danger: #991b1b;
+  }
+
+  .sidenav {
+    display: block;
+  }
+
+  .sidenav.hidden {
+    display: none;
+  }
+
+  .hoverable::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--accent);
+    transition: all 0.3s ease;
+    opacity: 0;
+  }
+  .hoverable:hover::after {
+    opacity: 0.2;
+  }
+}
+
 @layer utilities {
   .gridded-pattern {
     background-image: url("data:image/svg+xml,%3Csvg width='128' height='128' viewBox='0 0 128 128' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M24 16V32M16 24H32' stroke='%23000d18' stroke-width='1'/%3E%3C/svg%3E");
@@ -132,78 +208,62 @@
   .scrollout{
     animation: scrollouts 1.2s ease-in-out 1s forwards;
   }
-}
 
-html {
-  font-family: system-ui,
-    Segoe UI,
-    Roboto,
-    Helvetica,
-    Arial,
-    sans-serif,
-    Apple Color Emoji,
-    Segoe UI Emoji;
-}
-
-html,
-body {
-  min-height: 100%;
-  background: var(--background);
-  color: var(--foreground);
-}
-
-body {
-  transition:
-    background-color 200ms ease,
-    color 200ms ease;
-}
-
-[data-reduced-motion="true"] *,
-[data-reduced-motion="true"] *::before,
-[data-reduced-motion="true"] *::after {
-  animation-duration: 0.01ms !important;
-  animation-iteration-count: 1 !important;
-  scroll-behavior: auto !important;
-  transition-duration: 0.01ms !important;
-  .gridded-pattern {
-    animation: none;
+  /* Ichor is the most fitting at the time of writing */
+  .ichor-goo {
+    filter: url(#ichor-goo);
+    transform: translateZ(0);
   }
-  .scroll-rtl-full{
-    animation: none;
+  .ichor-center,
+  .ichor-anchors {
+    position: absolute;
+    inset: 74px; /* 6px rim around the card */
+    border-radius: 24px;
   }
-}
+  .ichor-center {
+    background: linear-gradient(120deg, #22d3ee, #8b5cf6, #fb7185);
+  }
+  .ichor-pinch {
+    position: absolute;
+    width: var(--size);
+    height: var(--size);
+    margin-left: calc(var(--size) / -2);
+    margin-top: calc(var(--size) / -2);
+    border-radius: 9999px;
+    will-change: transform;
+    animation: ichor-pinch var(--dur) cubic-bezier(0.35, 0.05, 0.25, 1) var(--delay) infinite;
+  }
 
-[data-high-contrast="true"] {
-  --foreground: #000000;
-  --background: #ffffff;
-  --surface: #ffffff;
-  --surface-card: #ffffff;
-  --surface-hover: #f4f4f5;
-  --borders: #000000;
-  --borders-soft: #000000;
-  --muted: #000000;
-  --accent-strong: #0000ee;
-  --success: #005a00;
-  --warning: #7c2d12;
-  --danger: #991b1b;
-}
+  /*
+    note for future self, don't touch again please. if you do see this first and try to remember with these as the clue
+    0-14%  : tucking inside the core rim
+    34%    : bulging outward (mushy metaball swell still fused to core)
+    56%    : crossing the snap threshold and then stretches liquid neck & pinches free
+    78%    : drifts independently (in corners turn up to more or less 85 deg off normal)
+    90-100%: shrink to 0 again and resets silently inside
+  */
+  @keyframes ichor-pinch {
+    0%, 14% {
+      transform: translate3d(0, 0, 0) scale(0.35);
+    }
+    34% {
+      transform: translate3d(var(--mid-x), var(--mid-y), 0) scale(var(--s));
+    }
+    56% {
+      transform: translate3d(var(--pop-x), var(--pop-y), 0) scale(0.85);
+    }
+    78% {
+      transform: translate3d(var(--drift-x), var(--drift-y), 0) scale(0.58);
+    }
+    90%, 100% {
+      transform: translate3d(var(--drift-x), var(--drift-y), 0) scale(0);
+    }
+  }
 
-.sidenav {
-  display: block;
-}
-
-.sidenav.hidden {
-  display: none;
-}
-
-.hoverable::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--accent);
-  transition: all 0.3s ease;
-  opacity: 0;
-}
-.hoverable:hover::after {
-  opacity: 0.2;
+  @media (prefers-reduced-motion: reduce) {
+    .ichor-pinch {
+      animation: none;
+      opacity: 0;
+    }
+  }
 }

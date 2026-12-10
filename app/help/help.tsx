@@ -87,17 +87,6 @@ export default function HelpPageUI({ projects, docs, docsSchemaReady }: Props) {
             </div>
           </Fades>
         </div>
-
-        <Fades delay={220} className="max-w-[32%] portrait:max-w-full w-60 h-60 aspect-square relative rounded-xl border border-(--borders) overflow-hidden">
-          <Image
-            className={`${theme === "dark" ? "" : "invert"} w-full h-full object-cover`}
-            src="/contoour.png"
-            alt="POROSIVE documentation mark"
-            width={240}
-            height={240}
-            priority
-          />
-        </Fades>
       </section>
 
       <section className="px-4 w-[75%] portrait:w-full flex flex-col gap-6">

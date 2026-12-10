@@ -2,6 +2,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { getProjectTypeLabel, type ProjectItem } from "@/utils/lib/portal";
+import { IchorFrame } from "@/components/ichors";
 
 type Props = {
   totalCommits: number;
@@ -11,8 +12,8 @@ type Props = {
 
 export default function ProjectPage({ totalCommits, repoCount, projects }: Props) {
   return (
-    <main className="p-3.5 w-full portrait:max-w-[100vh] min-h-lvh flex flex-col items-center justify-center bg-(--background) gap-0.5 pb-24 overflow-x-hidden">
-      <div className="relative mt-16 px-4 w-[75%] portrait:w-full">
+    <main className="p-3.5 w-full min-h-screen flex flex-col items-center justify-center bg-(--background) gap-0.5 pb-24 overflow-x-hidden">
+      <div className="relative mt-20 md:mt-auto px-4 w-full md:w-[75%] ">
         {projects.length === 0 ? (
           <div className="p-10 text-center bg-(--surface-card) border border-solid border-(--borders) rounded-xl shadow-(--drop)">
             <p className="text-base font-semibold text-(--foreground)">
@@ -20,11 +21,11 @@ export default function ProjectPage({ totalCommits, repoCount, projects }: Props
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
             {projects.map((project) => (
               <div
                 key={project.id}
-                className="relative px-5 py-5 min-h-56 flex flex-col justify-between bg-(--surface-card) shadow-(--drop) hover:-translate-1.5 hover:shadow-(--drop-h) transition duration-150 ease-in-out border border-solid border-(--borders) rounded-xl overflow-hidden"
+                className="relative px-5 py-5 min-h-56 aspect-video flex flex-col justify-between bg-(--surface-card) shadow-(--drop) hover:-translate-1.5 hover:shadow-(--drop-h) transition duration-150 ease-in-out border border-solid border-(--borders) rounded-xl overflow-hidden"
               >
                 {project.image_url ? (
                   <img
@@ -81,40 +82,39 @@ export default function ProjectPage({ totalCommits, repoCount, projects }: Props
           </div>
         )}
       </div>
-
-      <div className="mt-24 px-4 w-[75%] portrait:w-full grid grid-cols-2 lg:grid-cols-4 items-center justify-between gap-6">
-        <div className="py-10 flex flex-col items-center justify-center gap-4 overflow-hidden text-center">
-          <h2 className="text-7xl portrait:text-5xl font-semibold leading-15 tracking-tight text-(--foreground)">
-            {totalCommits}+
-          </h2>
-          <p className="text-xl font-bold text-(--foreground-2)">
-            Github Commit
-          </p>
-        </div>
-        <div className="py-10 flex flex-col items-center justify-center gap-4 overflow-hidden text-center">
-          <h2 className="text-7xl portrait:text-5xl font-semibold leading-15 tracking-tight text-(--foreground)">
-            {projects.length}
-          </h2>
-          <p className="text-xl font-bold text-(--foreground-2)">
-            Active Projects
-          </p>
-        </div>
-        <div className="py-10 flex flex-col items-center justify-center gap-4 overflow-hidden text-center">
-          <h2 className="text-7xl portrait:text-5xl font-semibold leading-15 tracking-tight text-(--foreground)">
-            {repoCount}
-          </h2>
-          <p className="text-xl font-bold text-(--foreground-2)">
-            Open Source Projects
-          </p>
-        </div>
-        <div className="py-10 flex flex-col items-center justify-center gap-4 overflow-hidden text-center">
-          <h2 className="text-7xl portrait:text-5xl font-semibold leading-15 tracking-tight text-(--foreground)">
-            100%
-          </h2>
-          <p className="text-xl font-bold text-(--foreground-2)">
-            Code Transparency
-          </p>
-        </div>
+      <div className="py-22 w-full flex justify-center overflow-clip">
+        <IchorFrame
+          className="mt-auto w-[90%] md:w-[75%]"
+          xCount={25}
+          yCount={15}
+          cornerCount={2} >
+          <div className="relative z-10 w-full grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6 rounded-xl">
+            <div className="py-10 flex flex-col items-center justify-center gap-4 text-center">
+              <h2 className="text-7xl portrait:text-5xl font-semibold leading-15 tracking-tight text-(--foreground)">
+                {totalCommits}+
+              </h2>
+              <p className="text-xl font-bold text-(--foreground-2)">
+                Github Commit
+              </p>
+            </div>
+            <div className="py-10 flex flex-col items-center justify-center gap-4 overflow-hidden text-center">
+              <h2 className="text-7xl portrait:text-5xl font-semibold leading-15 tracking-tight text-(--foreground)">
+                {projects.length}
+              </h2>
+              <p className="text-xl font-bold text-(--foreground-2)">
+                Active Projects
+              </p>
+            </div>
+            <div className="py-10 flex flex-col items-center justify-center gap-4 overflow-hidden text-center">
+              <h2 className="text-7xl portrait:text-5xl font-semibold leading-15 tracking-tight text-(--foreground)">
+                {repoCount}
+              </h2>
+              <p className="text-xl font-bold text-(--foreground-2)">
+                Open Source Projects
+              </p>
+            </div>
+          </div>
+        </IchorFrame>
       </div>
     </main>
   );

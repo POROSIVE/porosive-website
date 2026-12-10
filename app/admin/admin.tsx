@@ -413,11 +413,11 @@ export default function AdminUI({ role, canManageOrgs, porosiveOrgId, initialPro
                         <div className="flex flex-wrap items-center gap-2 text-xs">
                           <span className="font-mono text-(--foreground-3)">{project.organization_name ?? "Org"}</span>
                           <span>•</span>
-                          <span className="px-2 py-0.5 rounded-full text-[11px] font-mono border border-(--borders-soft) text-(--foreground-2)">
+                          <span className="px-2 py-0.5 rounded-full text-xs font-mono border border-(--borders-soft) text-(--foreground-2)">
                             {getProjectTypeLabel(project.project_type)}
                           </span>
                           <span
-                            className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${
+                            className={`px-2 py-0.5 rounded-full text-xs font-semibold ${
                               project.deleted_at
                                 ? "bg-(--danger-soft) text-(--danger)"
                                 : project.approval_status === "approved"
@@ -434,9 +434,9 @@ export default function AdminUI({ role, canManageOrgs, porosiveOrgId, initialPro
                           {project.name} <span className="text-xs font-mono text-(--foreground-3)">/{project.slug}</span>
                         </h3>
                         {project.description && <p className="text-xs text-(--foreground-2) max-w-2xl">{project.description}</p>}
-                        {project.image_url && <p className="text-[11px] font-mono text-(--foreground-3) truncate max-w-xl">Image: {project.image_url}</p>}
+                        {project.image_url && <p className="text-xs font-mono text-(--foreground-3) truncate max-w-xl">Image: {project.image_url}</p>}
                         {project.deleted_at && (
-                          <p className="text-[11px] font-mono text-(--danger)">
+                          <p className="text-xs font-mono text-(--danger)">
                             Deleted {formatRelativeTime(project.deleted_at)}{project.deleted_by_username ? ` by ${project.deleted_by_username}` : ""}
                           </p>
                         )}
@@ -819,7 +819,7 @@ export default function AdminUI({ role, canManageOrgs, porosiveOrgId, initialPro
                         <span className="text-(--foreground-3)">• {log.target_type}</span>
                       </div>
                       {log.metadata && Object.keys(log.metadata).length > 0 && (
-                        <code className="text-[11px] font-mono text-(--foreground-3) truncate max-w-3xl">
+                        <code className="text-xs font-mono text-(--foreground-3) truncate max-w-3xl">
                           {JSON.stringify(log.metadata)}
                         </code>
                       )}

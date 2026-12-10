@@ -308,7 +308,7 @@ export default function StudioUI({ currentUserId, memberships, initialProjects, 
         </div>
       )}
 
-      <section className="w-[75%] portrait:w-full grid grid-cols-1 lg:grid-cols-[1.6fr_1fr] gap-6 items-start">
+      <section className="w-[75%] portrait:w-full grid grid-cols-1 gap-6 items-start">
         <div className="p-2 flex flex-wrap items-center gap-1.5 bg-(--surface-card) border border-solid border-(--borders) rounded-lg w-fit">
           {(["projects", "register", "announcements", "members", "audit"] as StudioTab[]).map((item) => {
             if (item === "register" && !canRegisterProject) return null;
@@ -338,11 +338,11 @@ export default function StudioUI({ currentUserId, memberships, initialProjects, 
                   <div className="flex flex-wrap items-center justify-between gap-4">
                     <div className="flex flex-col gap-1.5 min-w-0">
                       <div className="flex items-center gap-2 text-xs">
-                        <span className="px-2 py-0.5 rounded-full text-[11px] font-mono border border-(--borders-soft) text-(--foreground-2)">
+                        <span className="px-2 py-0.5 rounded-full text-xs font-mono border border-(--borders-soft) text-(--foreground-2)">
                           {getProjectTypeLabel(project.project_type)}
                         </span>
                         <span
-                          className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${
+                          className={`px-2 py-0.5 rounded-full text-xs font-semibold ${
                             project.approval_status === "approved"
                               ? "bg-(--success-soft) text-(--success)"
                               : project.approval_status === "rejected"
@@ -357,7 +357,7 @@ export default function StudioUI({ currentUserId, memberships, initialProjects, 
                         {project.name} <span className="text-xs font-mono text-(--foreground-3)">/{project.slug}</span>
                       </h3>
                       {project.description && <p className="text-xs text-(--foreground-2)">{project.description}</p>}
-                      {project.image_url && <p className="text-[11px] font-mono text-(--foreground-3) truncate max-w-xl">Image: {project.image_url}</p>}
+                      {project.image_url && <p className="text-xs font-mono text-(--foreground-3) truncate max-w-xl">Image: {project.image_url}</p>}
                     </div>
 
                     <div className="flex flex-wrap items-center gap-2">
@@ -649,7 +649,7 @@ export default function StudioUI({ currentUserId, memberships, initialProjects, 
                       <span className="text-(--foreground-3)">• {log.target_type}</span>
                     </div>
                     {log.metadata && Object.keys(log.metadata).length > 0 && (
-                      <code className="text-[11px] font-mono text-(--foreground-3) truncate max-w-3xl">
+                      <code className="text-xs font-mono text-(--foreground-3) truncate max-w-3xl">
                         {JSON.stringify(log.metadata)}
                       </code>
                     )}

@@ -125,7 +125,7 @@ export default function InboxUI({userId, initialNotifications, initialSubscribed
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-(--foreground-3)">
                     <div className="flex items-center gap-2">
                       {!n.is_read && <span className="w-2 h-2 rounded-full bg-(--accent-strong)" />}
-                      <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-(--background) border border-(--borders-soft) text-(--foreground)">
+                      <span className="px-2 py-0.5 rounded-full text-xs font-semibold bg-(--background) border border-(--borders-soft) text-(--foreground)">
                         {NOTIFICATION_LABELS[n.type]}
                       </span>
                       <span>•</span>
@@ -160,11 +160,11 @@ export default function InboxUI({userId, initialNotifications, initialSubscribed
           )}
         </div>
 
-        <aside className="p-5 flex flex-col gap-4 bg-(--surface-card) border border-solid border-(--borders) rounded-xl shadow-(--drop)">
+        <aside className="p-5 flex flex-col gap-4 bg-(--surface-card) border border-solid border-(--borders) rounded-md shadow-(--drop)">
           <div className="flex flex-col gap-1">
             <h2 className="text-base font-semibold text-(--foreground)">Subscribed Topics</h2>
             <p className="text-xs text-(--foreground-3)">
-              Subsribe to get notified when project owners post announcements or publish new docs.
+              Get notified when project owners post announcements or publish new docs.
             </p>
           </div>
           {projects.length === 0 ? (
@@ -182,7 +182,7 @@ export default function InboxUI({userId, initialNotifications, initialSubscribed
                       type="button"
                       disabled={busyId === `sub-${p.id}`}
                       onClick={() => toggleSubscription(p.id)}
-                      className={`shrink-0 px-3 py-1 rounded-full text-[11px] font-semibold border transition cursor-pointer ${
+                      className={`shrink-0 px-3 py-1 rounded-md text-xs font-semibold border transition cursor-pointer ${
                         sub
                           ? "border-(--borders) bg-(--foreground) text-(--background)"
                           : "border-(--borders-soft) text-(--foreground-2) hover:border-(--borders) hover:text-(--foreground)"

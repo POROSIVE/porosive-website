@@ -33,9 +33,9 @@ export default function PortalHeader({ user }: NavProps) {
   const unreadCount = recentNotifs.filter((n) => !n.is_read).length;
   return (
     <header className="fixed w-full flex backdrop-filter-[blur(10)] z-50">
-        <div className="px-5 w-full portrait:max-w-[100vh] flex items-center justify-between gap-1 bg-(--nav) z-52">
+        <div className="px-5 w-full flex items-center justify-between gap-1 bg-(--nav) z-52">
             <button
-                className="px-3 aspect-square flex items-center justify-center text-(--foreground-2) font-bold border border-solid rounded-lg borders hover:cursor-pointer"
+                className="px-3 aspect-square flex items-center justify-center text-(--foreground-2) font-bold border border-solid rounded-lg borders cursor-pointer"
                 onClick={() => {
                     const sidenav = document.getElementById('sidenav');
                     if (sidenav) { sidenav.style.display = 'flex'; }
@@ -63,7 +63,7 @@ export default function PortalHeader({ user }: NavProps) {
                         <span className="absolute top-1 right-1 w-2.5 h-2.5 rounded-full bg-(--accent-strong)" />
                     )}
                 </Link>
-                <div className="absolute right-1 w-72 hidden rounded-md border border-(--borders-soft) bg-(--background-2) shadow-lg group-hover:block overflow-hidden z-54">
+                <div className="absolute right-1 w-72 hidden rounded border border-(--borders-soft) bg-(--background-2) shadow-lg group-hover:block overflow-hidden z-54">
                     {recentNotifs.length === 0 ? (
                         <p className="px-4 py-3 block text-xs text-(--foreground) hover:bg-(--background)">
                             No new notification at the moment.
@@ -84,7 +84,7 @@ export default function PortalHeader({ user }: NavProps) {
                                             {formatRelativeTime(n.created_at)}
                                         </span>
                                     </div>
-                                    {n.body && <span className="text-[11px] text-(--foreground-3) truncate">{n.body}</span>}
+                                    {n.body && <span className="text-xs text-(--foreground-3) truncate">{n.body}</span>}
                                 </Link>
                             ))}
                         </div>
@@ -99,7 +99,7 @@ export default function PortalHeader({ user }: NavProps) {
             </div>
             <div className="group relative py-3">
                 <IconMask src="/person.svg" className="w-11 h-11 transition-colors fill-current stroke-current hover:shadow-xl" />
-                <div className="absolute right-1 hidden rounded-md border background shadow-lg group-hover:block overflow-hidden z-54">
+                <div className="absolute right-1 w-32 hidden rounded border border-(--borders-soft) bg-(--background-2) shadow-lg group-hover:block overflow-hidden z-54">
                     <Link
                         href="/profile"
                         className="px-4 py-2 block text-(--foreground) bg-(--background-2) hover:bg-(--background)"
@@ -116,14 +116,14 @@ export default function PortalHeader({ user }: NavProps) {
             </div>
         </div>
         <div id="sidenav" className="fixed top-0 left-0 w-full h-screen hidden z-900">
-            <div className="relative w-full md:w-fit min-w-[25%] max-w-[100vh] h-screen flex flex-col bg-(--background) border-solid rounded-r-2xl overflow-hidden z-999">
-                <div className="mt-1 px-5 py-4 w-full flex justify-between border-b border-solid border-(--borders-soft)">
+            <div className="relative w-full md:w-fit min-w-[25%] h-screen flex flex-col bg-(--background) border-solid md:rounded-r-xl overflow-hidden z-999">
+                <div className="w-full flex justify-between border-b border-solid border-(--borders-soft)">
                     <Link
                         href="/"
                         className="relative w-fit flex"
                     >
                         <Image
-                            className={`${theme === "dark" ? "invert brightness-0" : ""} relative w-25 object-contain`}
+                            className={`${theme === "dark" ? "invert brightness-0" : ""} ml-5 relative w-25 object-contain`}
                             src="/prsvlogocut.png"
                             loading="eager"
                             alt="prsv logo"
@@ -133,7 +133,7 @@ export default function PortalHeader({ user }: NavProps) {
                         />
                     </Link>
                     <button
-                        className="text-xl font-sans font-extralight text-(--foreground) hover:cursor-pointer"
+                        className="px-4 py-2.5 text-xl font-sans font-extralight text-(--danger) hover:bg-red-500 hover:text-white cursor-pointer"
                         onClick={() => {
                             const sidenav = document.getElementById('sidenav');
                             if (sidenav) { sidenav.style.display = 'none'; }
@@ -144,51 +144,75 @@ export default function PortalHeader({ user }: NavProps) {
                 <div className="px-5 py-2 w-full flex flex-col gap-0.5 border-b border-solid border-(--borders-soft)">
                     <Link
                         href="/dashboard"
-                        className="px-1.5 py-1 w-full block text-(--foreground) hover:bg-(--background-2) rounded-md"
+                        className="px-1.5 py-1 w-full block text-(--foreground) hover:bg-(--background-2) rounded"
                     >
                         Dashboard
                     </Link>
                     <Link
                         href="/inbox"
-                        className="px-1.5 py-1 w-full block text-(--foreground) hover:bg-(--background-2) rounded-md"
+                        className="px-1.5 py-1 w-full block text-(--foreground) hover:bg-(--background-2) rounded"
                     >
                         Inbox
                     </Link>
                     <Link
                         href="/portal"
-                        className="px-1.5 py-1 w-full block text-(--foreground) hover:bg-(--background-2) rounded-md"
+                        className="px-1.5 py-1 w-full block text-(--foreground) hover:bg-(--background-2) rounded"
                     >
                         Portal
                     </Link>
                     <Link
                         href="/forum"
-                        className="px-1.5 py-1 w-full block text-(--foreground) hover:bg-(--background-2) rounded-md"
+                        className="px-1.5 py-1 w-full block text-(--foreground) hover:bg-(--background-2) rounded"
                     >
                         Forum
                     </Link>
                     <Link
                         href="/help"
-                        className="px-1.5 py-1 w-full block text-(--foreground) hover:bg-(--background-2) rounded-md"
+                        className="px-1.5 py-1 w-full block text-(--foreground) hover:bg-(--background-2) rounded"
                     >
                         Documentation
                     </Link>
                 </div>
                 <div className="px-5 py-2 w-full flex flex-col gap-0.5">
                     <Link
+                        href="/profile"
+                        className="px-1.5 py-1 w-full block text-(--foreground) hover:bg-(--background-2) rounded"
+                    >
+                        Profile
+                    </Link>
+                    <Link
+                        href="/settings"
+                        className="px-1.5 py-1 w-full block text-(--foreground) hover:bg-(--background-2) rounded"
+                    >
+                        Settings
+                    </Link>
+                    <Link
                         href="/studio"
-                        className="px-1.5 py-1 w-full block text-(--foreground) hover:bg-(--background-2) rounded-md"
+                        className="px-1.5 py-1 w-full block text-(--foreground) hover:bg-(--background-2) rounded"
                     >
                         Organization Studio
                     </Link>
                     <Link
                         href="/docs-editor"
-                        className="px-1.5 py-1 w-full block text-(--foreground) hover:bg-(--background-2) rounded-md"
+                        className="px-1.5 py-1 w-full block text-(--foreground) hover:bg-(--background-2) rounded"
                     >
                         Project Docs Editor
                     </Link>
                 </div>
+                {user && (
+                <>
+                <div className="mt-auto mb-5 px-5 py-2 w-full flex flex-col gap-0.5">
+                    <a
+                        href="/logout"
+                        className="px-1.5 py-1 w-full block text-nowrap text-(--danger) hover:bg-red-500 hover:text-white rounded"
+                    >
+                        Log-out
+                    </a>
+                </div>
+                </>
+                )}
             </div>
-            <div className="relative w-[75%] h-screen z-999"
+            <div className="relative md:w-[75%] h-screen z-999"
                 onClick={() => {
                     const sidenav = document.getElementById('sidenav');
                     if (sidenav) { sidenav.style.display = 'none'; }

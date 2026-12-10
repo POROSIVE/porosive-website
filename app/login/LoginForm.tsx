@@ -97,7 +97,7 @@ export default function LoginForm() {
       </div>
       <div className="portrait:absolute portrait:inset-0 my-auto px-4 w-full h-full flex items-center justify-between gap-6 bg-cyan-200 border border-solid rounded-2xl portrait:rounded-none z-0">
         <Image
-          className="w-full h-full object-cover"
+          className="invert w-full h-full object-cover"
           src="/prsvlogo.png"
           alt="prsv logo"
           width={1000}
