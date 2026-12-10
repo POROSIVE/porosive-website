@@ -1,6 +1,6 @@
 # POROSIVE Website
-### About
-Official POROSIVE Studio website, Help Portal support forum, project documentation hub, and organization studio.
+## About
+Official website repository for POROSIVE portofolio with Help Portal, Support forum, projects documentation hub, and organization studio.
 
 ### Stacks
 Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4 & Supabase
@@ -19,8 +19,8 @@ Additionally, a supabase project is required to run the websites.
 ### Setup
 1. Download the [project in zip file](https://github.com/POROSIVE/porosive-website/archive/refs/heads/master.zip) and extract, or clone the repository:<br>
 ```bash
-   git clone [https://github.com/POROSIVE/porosive-website.git](https://github.com/POROSIVE/porosive-website.git)
-   cd porosive-website
+git clone [https://github.com/POROSIVE/porosive-website.git](https://github.com/POROSIVE/porosive-website.git)
+cd porosive-website
 ```
 2. Create and edit `.env.local` in the project root with your Supabase credentials:
 ```ini
