@@ -6,7 +6,8 @@ Official website repository for POROSIVE portofolio with Help Portal, Support fo
 This project is using Next.js 16 (App Router), Tailwind CSS v4 & Hosted Supabase
 
 ## documentation
-- [references.md](references.md) listed research references for this project development <br>
+- [references.md](references.md) listed research references for this project development. <br>
+- [Hosted documentation](https://www.porosive.com/help). <br>
 
 ## Running the project locally
 ### Prerequisites
@@ -21,17 +22,18 @@ Additionally, a supabase project is required to run the websites.
 git clone https://github.com/POROSIVE/porosive-website.git
 cd porosive-website
 ```
-2. Create and edit `.env.local` in the project root with your Supabase credentials:
+2. Import the [shema](https://github.com/POROSIVE/porosive-website/blob/master/schema.sql) file to your supabase.<br>
+3. Create and edit `.env.local` in the project root with your Supabase credentials:<br>
 ```ini
 NEXT_PUBLIC_SUPABASE_URL="your_supabase_url"
 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY="your_supabase_publishable_key"
 ```
-3. Install dependencies and start the development server:
+4. Install dependencies and start the development server:<br>
 ```bash
 npm install
 npm run dev
 ```
-4. Open [http://localhost:3000](http://localhost:3000) in your browser. For production deployment on Vercel, set the same environment variables from `.env.local` in your Vercel project settings.
+5. Open [http://localhost:3000](http://localhost:3000) in your browser. For production deployment on Vercel, set the same environment variables from `.env.local` in your Vercel project settings.
 
 ## Credits
 Built with [Next.js](https://nextjs.org), <br>
